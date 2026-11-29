@@ -131,4 +131,43 @@ export const updateReportStatus = async (req, res, next) => {
     next(err);
   }
 };
+export const getReportsByCategory = async (req, res, next) => {
+  try {
+    const { Users_Id, Category } = req.params;
+    if (!Users_Id || !Category) {
+      createError(400, "Please enter Users_Id and Category");
+    }
+    const user = await prisma.users.findUnique({
+      where: {
+        Users_Id: Number(Users_Id),
+      },
+    });
+    if (!user) {
+      createError(404, "User not found");
+    }
+    if (user.Role !== "ADMIN") {
+      createError(403, "Only Admin can view reports");
+    }
+    const reports = await prisma.reports.findMany({
+      where: {
+        Category: Category,
+      },
+      include: {
+        User: {
+          select: {
+            Users_Id: true,
+            Email: true,
+            Role: true
+          }
+        }
+      },
+      orderBy: {
+        Created_At: "desc"
+      }
+    });
+    res.json({ result: reports });
+  } catch (err) {
+    next(err);
+  }
+};
 
