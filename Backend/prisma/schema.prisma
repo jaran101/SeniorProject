@@ -52,6 +52,16 @@ enum ChatType {
   PRICE_REJECT
 }
 
+enum ReportCategory {
+  ACCOUNT
+  SERVICE
+  ORDER
+  PAYMENT
+  CHAT
+  TECHNICAL
+  OTHER
+}
+
 enum ReportStatus {
   PENDING
   IN_PROGRESS
@@ -83,15 +93,16 @@ model users {
 }
 
 model reports {
-  Report_Id   Int          @id @default(autoincrement())
+  Report_Id   Int            @id @default(autoincrement())
   Users_Id    Int
+  Category    ReportCategory 
   Title       String
-  Description String       @db.Text
-  Status      ReportStatus @default(PENDING)
-  Admin_Reply String?      @db.Text
-  Created_At  DateTime     @default(now())
-  Updated_At  DateTime     @updatedAt
-  User        users        @relation(fields: [Users_Id], references: [Users_Id], onDelete: Cascade)
+  Description String         @db.Text
+  Status      ReportStatus   @default(PENDING)
+  Admin_Reply String?        @db.Text
+  Created_At  DateTime       @default(now())
+  Updated_At  DateTime       @updatedAt
+  User        users          @relation(fields: [Users_Id], references: [Users_Id], onDelete: Cascade)
 }
 
 model service_areas {

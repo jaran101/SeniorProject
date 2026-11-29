@@ -2,8 +2,8 @@ import prisma from "../config/prisma.js";
 import createError from "../utils/createError.js";
 export const createReport = async (req, res, next) => {
   try {
-    const { Users_Id, Title, Description } = req.body;
-    if (!Users_Id || !Title|| !Description) {
+    const { Users_Id, Category, Title, Description } = req.body;
+    if (!Users_Id || !Category || !Title || !Description) {
       createError(400, "Please enter all required fields");
     }
     const user = await prisma.users.findUnique({
@@ -17,11 +17,12 @@ export const createReport = async (req, res, next) => {
     const report = await prisma.reports.create({
       data: {
         Users_Id: Number(Users_Id),
+        Category: Category,
         Title: Title,
         Description: Description
       }
     });
-    res.json({message: "Create Report Success",result: report});
+    res.json({ message: "Create Report Success", result: report });
   } catch (err) {
     next(err);
   }
