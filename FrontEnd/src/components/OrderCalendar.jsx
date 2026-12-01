@@ -1,7 +1,6 @@
-import axios from "axios"
 import { useEffect, useState, useMemo } from "react"
 import "./OrderCalendar.css"
-
+import { api } from "../api"
 function buildMonthGrid(year, month) {
     const firstDay = new Date(year, month, 1)
     const lastDay = new Date(year, month + 1, 0)
@@ -73,10 +72,10 @@ export default function OrderCalendar() {
        const fethAll = async()=>{
          try{
           const [techRes, userRes] = await Promise.all([
-            axios.get(`http://localhost:3000/api/readtechorder/${id}`,
+            api.get(`/readtechorder/${id}`,
                 {headers:{authorization:token}
             }), 
-            axios.get(`http://localhost:3000/api/readorderbyuserid/${id}`,
+            api.get(`/readorderbyuserid/${id}`,
                 {headers:{authorization:token}
             })
           ])

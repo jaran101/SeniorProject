@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import{api} from "../../api.js"
 export default function PriceOfferModal({ onSubmit, onCancel,Service_Id }) {
     const [price, setPrice] = useState("");
     const [startDate, setStartDate] = useState("");
@@ -25,7 +25,7 @@ useEffect(() => {
   const fetchService = async()=>{
 
     try{
-        const response = await axios.get(`http://localhost:3000/api/readservice/${Service_Id}`)
+        const response = await api.get(`/readservice/${Service_Id}`)
         setService(response.data.result);
         console.log(response.data.result);
 

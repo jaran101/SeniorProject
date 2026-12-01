@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import{api} from "../../api.js"
 import "./ServiceCreate.css"
 
 export default function ServiceCreate({ onClose ,onCreated }) {
@@ -40,7 +40,7 @@ export default function ServiceCreate({ onClose ,onCreated }) {
     if (image) formData.append("file", image);
 
     try {
-      const response = await axios.post("http://localhost:3000/api/newservice",formData, {
+      const response = await api.post("/newservice",formData, {
         headers: {
           "Content-Type": "multipart/form-data",
           authorization: token,

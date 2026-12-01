@@ -1,6 +1,6 @@
 import { useLocation,useNavigate  } from "react-router-dom";
 import { useEffect, useState } from "react";
-import axios from "axios";
+import {api}from "../../api.js";
 import "./DetailOrder.css";
 import "leaflet/dist/leaflet.css";
 
@@ -72,8 +72,8 @@ export default function DetailOrder() {
     if (!order?.Users_Id) return;
     const fetchUser = async () => {
       try {
-        const response = await axios.get(
-          `http://localhost:3000/api/readmyprofile/${order.Tech_Id}`,
+        const response = await api.get(
+          `/readmyprofile/${order.Tech_Id}`,
           {
             headers: {
               authorization: token,
@@ -106,7 +106,7 @@ useEffect(() => {
   const fetchService = async () => {
     try {
       // TODO 2: ยิง readservice ด้วย Service_Id (ดูรูปแบบจาก user.jsx)
-      const response = await axios.get(`http://localhost:3000/api/readservice/${order.Service_Id}`);
+      const response = await api.get(`/readservice/${order.Service_Id}`);
       setService(response.data.result);
       console.log("res",response.data.result)
     } catch (err) {
@@ -127,8 +127,8 @@ console.log("service",service)
 
       try {
 
-        const response = await axios.get(
-          `http://localhost:3000/api/readmyaddresses/${order.Users_Id}`
+        const response = await api.get(
+          `/readmyaddresses/${order.Users_Id}`
         );
         setAddress(
           response?.data?.result || []
@@ -172,8 +172,8 @@ console.log("service",service)
 
   const handleViewBoq = async () => {
     try {
-      const response = await axios.get(
-        `http://localhost:3000/api/readboqorder/${order.Order_Id}`,
+      const response = await api.get(
+        `/readboqorder/${order.Order_Id}`,
         {
           headers: {
             authorization: token,

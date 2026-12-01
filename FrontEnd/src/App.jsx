@@ -26,10 +26,11 @@ import BOQPreview from "./components/Chat/BOQPreview.jsx";
 import DetailOrderUser from "./components/techUser/DetailOrderUser.jsx";
 import Admin from "./components/admin/admin.jsx";
 import Slip from "./components/slip.jsx";
-
 import ChatContainer from "./components/Chat/ChatContainer";
 import ViewProfile from "./components/view/viewProfile";
-
+import Report from "./components/Report.jsx"
+import MenageUser from "./components/admin/MenageUser.jsx";
+import ReadeReport from "./components/admin/ReadeReport.jsx";
 import "./components/service/servicecreate.css";
 import "./components/bar/header.css";
 import "./components/bar/footer.css";
@@ -47,6 +48,22 @@ import "./components/service/showservice.css";
 
 // Layout สำหรับหน้าที่มี Sidebar และ Footer
 function Layout({ children }) {
+  return (
+    <div className="page">
+      <Header/>
+
+      <div className="content">
+        <div className="content-body">
+          {children}
+        </div>
+
+        <Footer />
+      </div>
+    </div>
+  );
+}
+
+function Layoutll({ children }) {
   return (
     <div className="page">
       <Sidebar />
@@ -90,10 +107,12 @@ export default function App() {
           <Route path="/DetailOrder" element={<Layout><DetailOrder /></Layout>} />
           <Route path="/DetailOrderUser" element={<Layout><DetailOrderUser /></Layout>} />
           <Route path="/viewProfile/:Users_Id" element={<Layout><ViewProfile /></Layout>} />
-
           <Route path="/QrTest/:orderId" element={<QrTest />} />
-          <Route path="/admin" element={<Layout><Admin /></Layout>} />
+          <Route path="/admin" element={<Layoutll><Admin /></Layoutll>} />
           <Route path="/slip" element={<Layout><Slip /></Layout>} />
+          <Route path="/report" element={<Layout><Report/></Layout>} />
+          <Route path="/readreport" element={<><ReadeReport/></>}/>
+          <Route path="/MenageUser" element={<><MenageUser/></>}/>
         </Routes>
       </div>
     </div>

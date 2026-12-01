@@ -4,7 +4,8 @@ import RoomList from "./RoomList";
 import ChatRoom from "./ChatRoom";
 import { useLocation } from "react-router-dom";
 import "./ChatContainer.css"
-import axios from "axios"; 
+import{api} from "../../api.js"
+
 //getOtherUserId----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 function getOtherUserId(room, currentUserId) {
   if(room.Sender_Id === currentUserId){
@@ -79,7 +80,7 @@ useEffect(() => {
 const fetchHistory= async() => {
     try {
     
-      const response = await axios.get(`http://localhost:3000/api/readmessages/${activeRoom.Room_Id}`
+      const response = await api.get(`/readmessages/${activeRoom.Room_Id}`
         ,{headers:{authorization:localStorage.getItem("token")}}
       )
       console.log("History response:", response.data); 
@@ -102,14 +103,14 @@ useEffect(() => {
   const fetchRooms = async () => {
     try {
       const usersId = JSON.parse(localStorage.getItem("user")).payload.id;
-      const response = await axios.get(`http://localhost:3000/api/listmyrooms/${usersId}`, {
+      const response = await api.get(`/listmyrooms/${usersId}`, {
         headers: { authorization: localStorage.getItem("token") }
       });
 
       const rooms = response.data.result;
       const promises = rooms.map((room)=> {
         const otherUserId = getOtherUserId(room, usersId)
-        return axios.get(`http://localhost:3000/api/readprofile/${otherUserId}`,
+        return api.get(`/readprofile/${otherUserId}`,
         {headers:{authorization:localStorage.getItem("token")}}
       )
       })
@@ -162,7 +163,7 @@ const sendMessage = async (text, file) => {
       formData.append("file", file);
     }
 
-    const response = await axios.post("http://localhost:3000/api/newmessage",formData,
+    const response = await api.post("/newmessage",formData,
       {headers: { authorization: localStorage.getItem("token") }}
     );
       setMessages(prev => {
@@ -184,8 +185,8 @@ const sendOffer = async (offerData) => {
 
   try {
     const otherUserId = getOtherUserId(activeRoom, currentUserId);
-    const response = await axios.post(
-      "http://localhost:3000/api/offer-price",
+    const response = await api.post(
+      "/offer-price",
       {
 
         Service_Id:activeRoom.Service_Id,
@@ -212,8 +213,8 @@ const sendOffer = async (offerData) => {
 //ตอบรับข้อเสนอ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 const acceptOffer = async (offerMessage) => {
   try {
-    const response = await axios.post(
-      "http://localhost:3000/api/createorder",
+    const response = await api.post(
+      "/createorder",
       {
         Users_Id: offerMessage.Receiver_Id,
         Tech_Id: offerMessage.Sender_Id,
@@ -242,8 +243,8 @@ const acceptOffer = async (offerMessage) => {
 //ปฏิเสธข้อเสนอ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 const rejectOffer = async (offerMessage) => {
   try {
-    await axios.patch(
-      "http://localhost:3000/api/rejectPrice",
+    await api.patch(
+      "/rejectPrice",
       { Chat_Id: offerMessage.Chat_Id },
       { headers: { authorization: localStorage.getItem("token") } }
     );
@@ -264,7 +265,7 @@ useEffect(() => {
   let ignore = false;
   const fetchServiceOwner = async () => {
     try {
-     const response = await axios.get(`http://localhost:3000/api/readservice/${activeRoom.Service_Id}`);
+     const response = await api.get(`/readservice/${activeRoom.Service_Id}`);
      if (!ignore) {
        setServiceOwnerId(response.data.result.Users_Id);
      }

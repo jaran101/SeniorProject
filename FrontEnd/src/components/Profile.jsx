@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import useUser from "./hooks/useUser";
 import Data from "./data";
 import Newprofile from "./newprofile";
@@ -22,6 +21,7 @@ import {
   MapPin,
   ShieldCheck,
 } from "lucide-react";
+import { api } from "../api";
 export default function Profile() {
 //Ustate---------------------------------------------------------------------------------
   const [user, setUser] = useState(null);
@@ -52,12 +52,12 @@ export default function Profile() {
 
  const loadProfile = async (id) => {
       try {
-        const response = await axios.get(`http://localhost:3000/api/readmyprofile/${id}`, {
+        const response = await api.get(`/readmyprofile/${id}`, {
           headers: { authorization: localStorage.getItem("token") },
         });
         setProfile(response.data.result);
 
-        const responseAddresses = await axios.get(`http://localhost:3000/api/readmyaddresses/${id}`);
+        const responseAddresses = await api.get(`/readmyaddresses/${id}`);
         setAddresses(responseAddresses.data.result);
       
 

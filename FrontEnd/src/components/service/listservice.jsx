@@ -1,13 +1,13 @@
-import axios from "axios"
-import { useEffect, useState } from "react"
 
+import { useEffect, useState } from "react"
+import {api} from "../../api.js"
 export default function ListService() {
   const [data, setData] = useState([])
 
   useEffect(() => {
     const handleAll = async () => {
       try {
-        const response = await axios.get("http://localhost:3000/api/listservice")  
+        const response = await api.get("/listservice")  
         setData(response.data.result)  // ดึง ข้อมูล ออกมา
         console.log(response.data)
       } catch (error) {

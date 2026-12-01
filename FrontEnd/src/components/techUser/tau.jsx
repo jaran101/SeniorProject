@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
 import Tech from "./tech";
 import User from "./user";
+import {api} from"../../api.js"
 import OrderCalendar from "../OrderCalendar.jsx";
 // import { useNavigate } from "react-router-dom";
 import QrTest from "../QrTest.jsx";
@@ -24,8 +24,8 @@ export default function Tau() {
 
     const fetchTechorder = async () => {
       try {
-        const res = await axios.get(
-          `http://localhost:3000/api/readtechorder/${localid}`,
+        const res = await api.get(
+          `/readtechorder/${localid}`,
           {
             headers: { authorization: token },
           },
@@ -47,8 +47,8 @@ export default function Tau() {
       if (!localid) return;
 
       try {
-        const res = await axios.get(
-          `http://localhost:3000/api/readorderbyuserid/${localid}`,
+        const res = await api.get(
+          `/readorderbyuserid/${localid}`,
           {
             headers: { authorization: token },
           },
@@ -63,8 +63,8 @@ export default function Tau() {
 
   const handleStartOrder = async (orderId) => {
     try {
-      await axios.patch(
-        `http://localhost:3000/api/startorders/${orderId}`,
+      await api.patch(
+        `/startorders/${orderId}`,
         { Status: "IN_PROGRESS" },
         { headers: { authorization: token } },
       );
@@ -81,8 +81,8 @@ export default function Tau() {
 
   const handleFinishOrder = async (orderId) => {
     try {
-      await axios.patch(
-        `http://localhost:3000/api/finishorders/${orderId}`,
+      await api.patch(
+        `/finishorders/${orderId}`,
         { Status: "WAITING_CONFIRM" },
         { headers: { authorization: token } },
       );
@@ -103,13 +103,13 @@ export default function Tau() {
   
 const handleconfirmorders = async (orderId) => {
   try {
-    await axios.patch(
-      `http://localhost:3000/api/confirmorders/${orderId}`,
+    await api.patch(
+      `/confirmorders/${orderId}`,
       { Status: "COMPLETED" },
       { headers: { authorization: token } },
     );
-    await axios.post(
-      "http://localhost:3000/api/newpayment",
+    await api.post(
+      "/newpayment",
       { Order_Id: orderId, Users_Id: id },
       { headers: { authorization: token } },
     );
@@ -131,8 +131,8 @@ const handleconfirmorders = async (orderId) => {
 
   const handlerejectorders = async (orderId) => {
     try {
-      await axios.patch(
-        `http://localhost:3000/api/rejectorders/${orderId}`,
+      await api.patch(
+        `/rejectorders/${orderId}`,
         { Status: "CANCELLED" },
         { headers: { authorization: token } },
       );

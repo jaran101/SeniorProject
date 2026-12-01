@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import{api} from "../../api.js"
 import Newprofile from "../newprofile";
 import { object, string, ref } from "yup";
 
@@ -60,7 +60,7 @@ export default function Register() {
   //------------------------------------------------------
   // ส่งข้อมูลไป Backend
   //------------------------------------------------------
-  const response = await axios.post("http://localhost:3000/api/register", {
+  const response = await api.post("/register", {
         Email: email,
         Password: password,
       });
@@ -68,7 +68,7 @@ export default function Register() {
       if (response.status === 200) {
         setMessage("ลงทะเบียนสำเร็จ กำลังเข้าสู่ระบบ...");
 
-        const loginResponse = await axios.post("http://localhost:3000/api/login", {
+        const loginResponse = await api.post("/login", {
           Email: email,
           Password: password,
         });

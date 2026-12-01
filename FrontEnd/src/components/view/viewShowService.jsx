@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import {api} from "../../api.js";
 import { useEffect, useState } from "react";
 import "../service/ShowService.css";
 import { generateRoomId } from "../../utils/generateRoomId";
@@ -21,8 +21,8 @@ export default function ViewShowService({ service }) {
       if (!receiverId) return;
 
       try {
-        const response = await axios.get(
-          `http://localhost:3000/api/readprofile/${receiverId}`,
+        const response = await api.get(
+          `/readprofile/${receiverId}`,
           {
             headers: {
               authorization: localStorage.getItem("token"),
@@ -48,8 +48,8 @@ export default function ViewShowService({ service }) {
   useEffect(() => {
     const fetchMyServiceArea = async () => {
       try {
-        const response = await axios.get(
-          `http://localhost:3000/api/readmyservicearea/${receiverId}`
+        const response = await api.get(
+          `/readmyservicearea/${receiverId}`
         );
         setArea(response.data.result || []);
       } catch (error) {
@@ -85,7 +85,7 @@ export default function ViewShowService({ service }) {
 useEffect(() => {
 const fetchReview = async()=>{
   try{
-      const response = await axios.get(`http://localhost:3000/api/readreviewbyservice/${service?.Service_Id}`)
+      const response = await api.get(`/readreviewbyservice/${service?.Service_Id}`)
       setReview(response.data.result);
   }catch(err){
     console.log("Error to fetch review:", err);

@@ -1,8 +1,8 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./tech.css";
 import { getStatusText } from "../../utils/orderStatus";
+import {api} from "../../api"
 export default function User({
       userorder,
       handleconfirmorders,
@@ -19,7 +19,6 @@ export default function User({
 
   const navigate = useNavigate();
 
-  console.log(userorder);
   function formatDate(dateString) {
     return new Date(dateString).toLocaleDateString("th-TH", {
       day: "2-digit",
@@ -33,11 +32,11 @@ export default function User({
       const results = await Promise.all(
         userorder.map((order) =>
           Promise.all([
-            axios.get(
-              `http://localhost:3000/api/readservice/${order.Service_Id}`,
+            api.get(
+              `/readservice/${order.Service_Id}`,
             ),
-            axios.get(
-              `http://localhost:3000/api/readprofile/${order.Tech_Id}`,
+            api.get(
+              `/readprofile/${order.Tech_Id}`,
               {
                 headers: { authorization: token },
               },
@@ -57,7 +56,6 @@ export default function User({
       });
       setServicelist(serviceMap);
       setProfilelist(profileMap);
-      console.log(serviceMap);
     };
     fetchservice();
   }, [userorder]);
@@ -69,8 +67,8 @@ export default function User({
         userorder.map(async (order) => {
             if (order.Status !== "COMPLETED") return [order.Order_Id, null];
           try {
-            const res = await axios.get(
-              `http://localhost:3000/api/readpayment/${order.Order_Id}`,
+            const res = await api.get(
+              `/readpayment/${order.Order_Id}`,
               {
                 params: { Users_Id: localUserId },
                 headers: { authorization: token },

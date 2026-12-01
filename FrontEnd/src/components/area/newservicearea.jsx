@@ -1,4 +1,4 @@
-import axios from "axios";
+import{api} from "../../api.js"
 import { useEffect, useState } from "react";
 
 export default function NewServiceArea({ userId, setArea ,existingAreas }) {
@@ -12,8 +12,8 @@ export default function NewServiceArea({ userId, setArea ,existingAreas }) {
     useEffect(() => {
         const fetchProvinces = async () => {
             try {
-                const response = await axios.get(
-                    "http://localhost:3000/api/readprovinces"
+                const response = await api.get(
+                    "/readprovinces"
                 );
 
                 setProvinces(response.data.result || []);
@@ -49,8 +49,8 @@ export default function NewServiceArea({ userId, setArea ,existingAreas }) {
         try {
             setLoading(true);
 
-            const response = await axios.post(
-                "http://localhost:3000/api/newservicearea",
+            const response = await api.post(
+                "/newservicearea",
                 {
                     Users_Id: userId,
                     Province: selectedProvince,

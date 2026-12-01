@@ -1,8 +1,8 @@
 import { useLocation,useNavigate  } from "react-router-dom";
 import { useEffect, useState } from "react";
-import axios from "axios";
 import "./DetailOrder.css";
 import "leaflet/dist/leaflet.css";
+import {api}  from "../../api.js";
 
 import {MapContainer,TileLayer,Marker,Popup,useMap,useMapEvents,} from "react-leaflet";
 // ========================================
@@ -70,8 +70,8 @@ export default function DetailOrder() {
     if (!order?.User?.Users_Id) return;
     const fetchUser = async () => {
       try {
-        const response = await axios.get(
-          `http://localhost:3000/api/readmyprofile/${order.User.Users_Id}`,
+        const response = await api.get(
+          `/readmyprofile/${order.User.Users_Id}`,
           {
             headers: {
               authorization: token,
@@ -106,7 +106,7 @@ export default function DetailOrder() {
 
       try {
 
-        const response = await axios.get(
+        const response = await api.get(
           `http://localhost:3000/api/readmyaddresses/${user.Users_Id}`
         );
         setAddress(
@@ -151,7 +151,7 @@ export default function DetailOrder() {
 
   const handleViewBoq = async () => {
     try {
-      const response = await axios.get(
+      const response = await api.get(
         `http://localhost:3000/api/readboqorder/${order.Order_Id}`,
         {
           headers: {

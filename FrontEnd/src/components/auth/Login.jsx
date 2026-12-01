@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import{api} from "../../api.js"
 import { useNavigate } from "react-router-dom";
 
 export default function Login() {
@@ -33,7 +33,7 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const response = await axios.post("http://localhost:3000/api/login", {
+      const response = await api.post("/login", {
         Email: email,
         Password: password,
       });

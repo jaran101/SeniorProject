@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import ShowService from "./showservice";
-
+import { api } from "../../api";
 const categoryMap = {
   ไฟฟ้า: "ELECTRICAL",
   ประปา: "PLUMBING",
@@ -32,15 +31,15 @@ export default function Show({ category, searchText }) {
         const categoryCode = category ? categoryMap[category] : null;
 
         if (categoryCode) {
-          response = await axios.get(
-            `http://localhost:3000/api/searchservices?Category=${categoryCode}`,
+          response = await api.get(
+            `/searchservices?Category=${categoryCode}`,
           );
         } else if (searchText) {
-          response = await axios.get(
-            `http://localhost:3000/api/searchservices?q=${encodeURIComponent(searchText)}`,
+          response = await api.get(
+            `/searchservices?q=${encodeURIComponent(searchText)}`,
           );
         } else {
-          response = await axios.get(`http://localhost:3000/api/listservice`);
+          response = await api.get(`/listservice`);
         }
 
         setAllServices(response.data.result);

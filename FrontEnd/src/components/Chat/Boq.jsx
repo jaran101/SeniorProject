@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { PDFDownloadLink } from "@react-pdf/renderer";
-import { PDFViewer } from "@react-pdf/renderer";
-import axios from "axios";
+import{api} from "../../api.js"
 import BOQPreview from "./BOQPreview.jsx";
 import "./Boq.css"
 import BOQDocument from "./BOQDocument.jsx";
@@ -86,7 +85,7 @@ const itemsPayload = items.map(item => ({
 
   try {
 
-    const response = await axios.post("http://localhost:3000/api/newboq", payload);
+    const response = await api.post("/newboq", payload);
     console.log("BOQ created:", response.data.result);
     console.log(response.data.message)
     setConfirmed(true);

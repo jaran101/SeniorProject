@@ -1,0 +1,264 @@
+
+
+.Report_Container{
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    padding: 1px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-box-Report {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  max-width: 500px;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.Body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.Body textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  resize: vertical;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.Body button {
+  padding: 10px;
+  background: #a67c5b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.Body button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.Report_Table{
+    width: 90%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #ffffff;
+}
+
+
+
+
+/* ปุ่มดำเนินการ - PENDING */
+.Report_Table button.btn-process {
+  background: #e3a23b;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.Report_Table button.btn-process:hover {
+  background: #c88825;
+  transform: translateY(-2px);
+}
+
+/* ปุ่มเสร็จสิ้น - IN_PROGRESS */
+.Report_Table button.btn-complete {
+  background: #3b82c4;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.Report_Table button.btn-complete:hover {
+  background: #28669f;
+  transform: translateY(-2px);
+}
+
+/* ปุ่มแก้ไขเรียบร้อย - RESOLVED */
+.Report_Table button.btn-resolved {
+  background: #dcefe0;
+  color: #347548;
+  border: 1px solid #b7d9bf;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+/* ปุ่มกำลังโหลด */
+.Report_Table button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+
+.btn-submit-report {
+  background: #a67c5b;
+  color: #fff;
+  border: none;
+  margin-left: 10px;
+  padding: 4px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-submit-report:hover {
+  background: #8c5e3f;
+}
+
+
+.btn-cance-Report{
+  background: #e3a23b;
+  color: #fff;
+  border: none;
+  margin-left: 10px;
+  padding: 4px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-cance-Report:hover {
+  background: #c88825;
+}
+
+
+
+/* กล่องรวมปุ่ม Filter */
+.report-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+/* ปุ่ม Filter */
+.filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+  min-height: 42px;
+
+  background: #ffffff;
+  color: #76583f;
+
+  border: 1px solid #e5d5c5;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover */
+.filter-button:hover {
+  background: #f8f0e7;
+  border-color: #b68b65;
+  transform: translateY(-2px);
+}
+
+/* ปุ่มที่กำลังเลือก */
+.filter-button.active {
+  background: #a67c5b;
+  color: #ffffff;
+  border-color: #a67c5b;
+  box-shadow: 0 3px 8px rgba(166, 124, 91, 0.2);
+}
+
+/* จำนวนรายงาน */
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+
+  background: #f1e6da;
+  color: #76583f;
+
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-button.active .filter-count {
+  background: #ffffff;
+  color: #a67c5b;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .report-filter {
+    gap: 8px;
+  }
+
+  .filter-button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}
+  

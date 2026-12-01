@@ -1,7 +1,7 @@
 import { useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { object, string } from "yup";
+import { api } from '../api'
 const profileSchema = object().shape({
   firstName: string().required("กรุณากรอกชื่อจริง"),
   lastName: string().required("กรุณากรอกนามสกุล"),
@@ -75,7 +75,7 @@ export default function Newprofile() {
 
     try {
       // ขั้นตอนที่ 1 — สร้าง Profile
-      await axios.post("http://localhost:3000/api/newprofile",
+      await api.post("newprofile",
         {
           Users_Id: id,
           First_Name: firstName,
@@ -93,7 +93,7 @@ export default function Newprofile() {
         formData.append("file", avatar)
         formData.append("Users_Id", id)
 
-        await axios.post("http://localhost:3000/api/uploadprofile", formData, {
+        await api.post("/uploadprofile", formData, {
           headers: {
             "Content-Type": "multipart/form-data",
             authorization: token,

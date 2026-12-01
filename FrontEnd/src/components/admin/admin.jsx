@@ -1,172 +1,99 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
-import {
-  Pencil,
-  Trash2,
-  UserRound,
-  Package,
-  ClipboardList,
-  UserRoundPlus,
-} from "lucide-react";
+import { api } from "../../api";
+import { UserRound, Package, ClipboardList, Flag } from "lucide-react";
 import "./admin.css";
+import ReadeReport from "./ReadeReport.jsx";
+import MenageUser from "./MenageUser.jsx";
 export default function Admin() {
-  const [amountUser, setAmountUser] = useState(null);
-  const [amountService, setAmountService] = useState(null);
-  const [allUser, setAllUser] = useState(null);
-  const [amountOrder, setAmountOrder] = useState(null);
+  const [amountUser, setAmountUser] = useState(0);
+  const [amountService, setAmountService] = useState(0);
+  const [allUser, setAllUser] = useState([]);
+  const [amountOrder, setAmountOrder] = useState([]);
+  const [Report, setReport] = useState([]);
+
+  const Id = JSON.parse(localStorage.getItem("user"))?.payload?.id;
+  const token = localStorage.getItem("token");
+
+
+
   useEffect(() => {
-    const fetchAmountUser = async () => {
+    const fetchData = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:3000/api/amountuser",
+        const [
+          userResponse,
+          serviceResponse,
+          allUserResponse,
+          orderResponse,
+          reportResponse,
+          
+        ] = await Promise.all([
+          api.get("/amountuser"),
+          api.get("/listservice"),
+          api.get("/listuser"),
+          api.get("/listorder"),
+          api.get(`/listmyreport/${Id}`, {
+            headers: { authorization: token },
+          }),
+        ]);
+
+        setAmountUser(userResponse.data.result);
+        setAmountService(serviceResponse.data.result.length);
+        setAllUser(allUserResponse.data.result);
+        setAmountOrder(orderResponse.data.result);
+        setReport(reportResponse.data.result);
+      } catch (error) {
+        console.error(
+          "เกิดข้อผิดพลาด:",
+          error?.response?.data?.message || error.message,
         );
-        setAmountUser(response.data.result);
-      } catch (error) {
-        console.error(error?.response?.data?.message || error.message);
-        alert(error.message);
-      }
-    };
-    const fetchAmountService = async () => {
-      try {
-        const responseService = await axios.get(
-          `http://localhost:3000/api/listservice`,
-        );
-        setAmountService(responseService.data.result.length);
-        // console.log(responseService.data.result.length);
-      } catch (error) {
-        console.error(error?.response?.data?.message || error.message);
-        alert(error.message);
       }
     };
 
-    const fetchALLUser = async () => {
-      try {
-        const response = await axios.get("http://localhost:3000/api/listuser");
-        // console.log("ListUser", response.data.result);
-        setAllUser(response.data.result);
-      } catch (error) {
-        console.error(error?.response?.data?.message || error.message);
-        alert(error.message);
-      }
-    };
-
-    const fetchAmountOrder = async () => {
-      try {
-        const response = await axios.get("http://localhost:3000/api/listorder");
-        // console.log("FetchOrder", response.data.result);
-        setAmountOrder(response.data.result);
-      } catch (error) {
-        console.error(error?.response?.data?.message || error.message);
-        alert(error.message);
-      }
-    };
-
-    fetchAmountUser();
-    fetchAmountService();
-    fetchALLUser();
-    fetchAmountOrder();
-  }, []);
-
-  const HandleUser = (userId) => {
-    alert(`Hello World User ID: ${userId}`);
-  };
-
-  const HandleEdit = (userId) => {
-    console.log("แก้ไขข้อมูล:", userId);
-    alert(`แก้ไขข้อมูล User ID: ${userId}`);
-  };
-
-  const HandleDelete = (userId) => {
-    const confirmDelete = window.confirm(
-      `คุณต้องการลบ User ID ${userId} หรือไม่?`,
-    );
-
-    if (confirmDelete) {
-      console.log("ลบ User ID:", userId);
+    if (Id) {
+      fetchData();
     }
-  };
+  }, [Id]);
+
+
+  console.log("Report:", Report);
+
 
   return (
     <div className="AdminPage">
+      <div style={{ display: "flex", justifyContent: "end" }}>
+        <div className="AdminPage_Header">
+          
+        </div>
+      </div>
       <div className="Data_Length">
 
         <div className="Leng_Data">
-          <UserRound className="icon" />
+          <UserRound className="icon-boy" />
           <p>จำนวนผู้ใช้งาน: {amountUser} คน</p>
         </div>
-        
+
         <div className="Leng_Data">
-          <Package className="icon"/>
-                  <p>จำนวนบริการ: {amountService} งาน</p>
+          <Package className="icon-boy" />
+          <p>จำนวนบริการ: {amountService} งาน</p>
         </div>
+
         <div className="Leng_Data">
-        <ClipboardList className="icon"/>
-                  <p>จำนวนคำสั่งทั้งหมด: {amountOrder?.length} งาน</p>
+          <ClipboardList className="icon-boy" />
+          <p>คำสั่งทั้งหมด: {amountOrder.length} งาน</p>
+        </div>
+
+        <div className="Leng_Data">
+          <Flag className="icon-boy" />
+          <p>จำนวนคำร้อง: {Report.length} รายการ</p>
         </div>
       </div>
-      <h1>รายชื่อผู้ใช้งาน:</h1>
-      <div className="Table_Data">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>ชื่อ</th>
-              <th>นามสกุล</th>
-              <th>เบอร์โทร</th>
-              <th>Email</th>
-              <th>สิทธิ์</th>
-              <th>แก้ไข</th>
-              <th>ลบ</th>
-            </tr>
-          </thead>
 
-          <tbody>
-            {allUser?.map((user) => (
-              <tr key={user.Users_Id}>
-                <td>{user.Users_Id}</td>
+      <div className="Report_Section">
 
-                <td>
-                  <div className="text-ellipsis">
-                    {user.Profile?.First_Name}
-                  </div>
-                </td>
-
-                <td>
-                  <div className="text-ellipsis">{user.Profile?.Last_Name}</div>
-                </td>
-
-                <td>{user.Profile?.Phone}</td>
-
-                <td className="email-column">
-                  <div className="text-ellipsis">{user.Email}</div>
-                </td>
-                <td>{user.Role}</td>
-
-
-
-
-                <td>
-                  <div>
-                    <Pencil
-                      className="Edit_Icon"
-                      size={18}
-                      onClick={() => HandleEdit(user.Users_Id)}
-                    />
-                  </div>
-                </td>
-                <td>
-                  <div>
-                    <Trash2
-                      className="Delete_Icon"
-                      size={18}
-                      onClick={() => HandleDelete(user.Users_Id)}
-                    />
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ReadeReport Report={Report}  token={token} />
+      </div>
+      <div>
+        <MenageUser allUser={allUser} token={token} />
       </div>
     </div>
   );

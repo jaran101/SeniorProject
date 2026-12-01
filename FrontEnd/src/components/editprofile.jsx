@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { api }from "../api.js";
 import { object, string } from "yup";
 import "./editprofile.css";
 import CustomerMap from "./map/CustomerMap.jsx";
@@ -191,8 +191,8 @@ export default function Editprofile({
         formData.append("file", avatar);
       }
 
-      const response = await axios.patch(
-        "http://localhost:3000/api/updateprofile",
+      const response = await api.patch(
+        "/updateprofile",
         formData,
         {
           headers: {

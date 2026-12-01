@@ -319,6 +319,7 @@
   text-align: center;
   justify-content: center;
   gap: 12px;
+  width: auto;
   font-size: 72px;
   font-weight: 500;
       z-index: 1;
@@ -326,9 +327,29 @@
 }
 
 .Fix{
-  color: #eeeae5;
+  color: #ffffff;
 }
 
 .Chang{
   color: #fc8422;
+}
+
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #333;      /* เคอร์เซอร์ */
+  width: 0;
+  animation:
+    typing 3s steps(20) forwards,    /* 20 = จำนวนตัวอักษร */
+    blink 0.7s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
 }

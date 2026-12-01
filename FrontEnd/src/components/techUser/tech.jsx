@@ -1,4 +1,4 @@
-import axios from "axios";
+import {api}from "../../api.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./tech.css";
@@ -31,11 +31,11 @@ export default function Tech({
       const results = await Promise.all(
         techorder.map((order) =>
           Promise.all([
-            axios.get(
-              `http://localhost:3000/api/readservice/${order.Service_Id}`,
+            api.get(
+              `/readservice/${order.Service_Id}`,
             ),
-            axios.get(
-              `http://localhost:3000/api/readprofile/${order.Users_Id}`,
+            api.get(
+              `/readprofile/${order.Users_Id}`,
               {
                 headers: { authorization: token },
               },
@@ -66,8 +66,8 @@ export default function Tech({
         if (order.Status !== "COMPLETED") return [order.Order_Id, null];
 
         try {
-          const res = await axios.get(
-            `http://localhost:3000/api/readpayment/${order.Order_Id}`,
+          const res = await api.get(
+            `/readpayment/${order.Order_Id}`,
             {
               params: { Users_Id: localUserId },
               headers: { authorization: token },

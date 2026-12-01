@@ -1,4 +1,4 @@
-import axios from "axios";
+import{api} from "../../api.js"
 import { useEffect, useState } from "react";
 import "./ReadMyServiceArea.css";
 import NewServiceArea from "./newservicearea.jsx";
@@ -8,7 +8,7 @@ export default function ReadMyServiceArea({ onClose, userId }) {
     useEffect(() => {
         const fetchMyArea = async () => {
             try {
-                const response = await axios.get(`http://localhost:3000/api/readmyservicearea/${userId}`);
+                const response = await api.get(`/readmyservicearea/${userId}`);
 
                 setArea(response.data.result || []);
 
@@ -27,7 +27,7 @@ export default function ReadMyServiceArea({ onClose, userId }) {
 
     const removeservicearea = async(Area_Id)=>{
         try{
-            const response = await axios.delete(`http://localhost:3000/api/removeservicearea/${Area_Id}`)
+            const response = await api.delete(`/removeservicearea/${Area_Id}`)
             
             setArea(prev => prev.filter(a => a.Area_Id !== Area_Id));
 

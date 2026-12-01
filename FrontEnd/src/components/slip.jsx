@@ -1,6 +1,6 @@
 import "./slip.css";
 import { useState } from "react";
-import axios from "axios";
+import {api} from "../api"
 export default function Slip({ orderId, payment, onDone }) {
   const [reason, setReason] = useState("");
   const [rejecting, setRejecting] = useState(false);
@@ -15,8 +15,8 @@ export default function Slip({ orderId, payment, onDone }) {
       return;
     }
     try {
-      await axios.patch(
-        "http://localhost:3000/api/paymentupdatestatus",
+      await api.patch(
+        "/paymentupdatestatus",
         {
           Order_Id: orderId,
           Users_Id: user?.payload?.id,

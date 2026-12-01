@@ -1,7 +1,7 @@
     import 'leaflet/dist/leaflet.css';
     import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents } from 'react-leaflet';
     import { useState, useEffect } from 'react';
-    import axios from 'axios';
+    import{api} from "../../api.js"
     import './CustomerMap.css';
 
 
@@ -89,7 +89,7 @@ useEffect(() => {
 
     const fetchProvince =async () => {
         try{
-            const response = await axios.get("http://localhost:3000/api/readprovinces")
+            const response = await api.get("/readprovinces")
             setProvince(response.data.result)
         } catch(error) {
             console.log(error.response.data.message)
@@ -104,8 +104,8 @@ useEffect(() => {
 
     const fetchDistricts = async () => {
         try {
-            const response = await axios.get(
-                `http://localhost:3000/api/readdistricts/${provinceId}`
+            const response = await api.get(
+                `/readdistricts/${provinceId}`
             );
             setDistrict(response.data.result);
         } catch (error) {
@@ -125,8 +125,8 @@ useEffect(() => {
 
     const fetchSubdistricts = async () => {
         try {
-            const response = await axios.get(
-                `http://localhost:3000/api/readsubdistricts/${districtId}`
+            const response = await api.get(
+                `/readsubdistricts/${districtId}`
             );
             setSubdistrict(response.data.result);
             setSelectedSubdistrict("");
@@ -159,7 +159,7 @@ useEffect(() => {
 
 const handleSetLocation = async() => {
     try{
-        const response = await axios.post("http://localhost:3000/api/newaddress", {
+        const response = await api.post("/newaddress", {
             Users_Id: myId,
             Address: address,
             Province: selectedProvince,

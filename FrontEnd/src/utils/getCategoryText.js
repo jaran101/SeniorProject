@@ -6,7 +6,16 @@ const CategoryText ={
     CONSTRUCTION:"ก่อสร้าง",
     FURNITURE:"เฟอร์นิเจอร์",
     CLEANING:"ทำความสะอาด",
-    OTHER:"อื่นๆ"
+    OTHER:"อื่นๆ",
+    ACCOUNT:"บัญชี",
+    SERVICE:"บริการ",
+    ORDER:"การับงาน",
+    PAYMENT:"การชำระเงิน",
+    CHAT:"ข้อความ",
+    TECHNICAL:"ช่าง"
+
+
+
 }
 
 export function getCategory (Category){

@@ -52,7 +52,7 @@ export default function Home() {
             <span className="Chang">Chang</span>
             </div>
           <div className="hero-text">
-            <h1>หาช่างง่าย ๆ จบทุกงานซ่อม ใกล้บ้านคุณ</h1>
+            <h1 className="typewriter">หาช่างง่าย ๆ จบทุกงานซ่อม ใกล้บ้านคุณ</h1>
             <p>ค้นหาช่างมืออาชีพ พร้อมให้บริการคุณ</p>
 
             <div className="hero-search">

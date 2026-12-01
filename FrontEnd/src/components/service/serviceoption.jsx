@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from "react";
-import axios from "axios";
+import{api} from "../../api.js"
 import "./serviceoption.css";
 import {X}from "lucide-react"
 
@@ -27,8 +27,8 @@ export default function ServiceOption({ serviceId, onClose }) {
 
     const fetchService = async () => {
       try {
-        const response = await axios.get(
-          `http://localhost:3000/api/readservice/${serviceId}`,
+        const response = await api.get(
+          `/readservice/${serviceId}`,
           { headers: { authorization: token } },
         );
         const service = response.data.result;
@@ -81,7 +81,7 @@ export default function ServiceOption({ serviceId, onClose }) {
     }
 
     try {
-      await axios.patch(`http://localhost:3000/api/updateservice`, formData, {
+      await api.patch(`/updateservice`, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
           authorization: token,
@@ -89,7 +89,9 @@ export default function ServiceOption({ serviceId, onClose }) {
       });
 
       alert("แก้ไขงานสำเร็จ");
-      window.location.reload();
+      setPreviewUrl(null);
+      setImage(null);
+      onClose();
     } catch (err) {
       console.log(err);
       alert("เกิดข้อผิดพลาด: " + err.response?.data?.msg);

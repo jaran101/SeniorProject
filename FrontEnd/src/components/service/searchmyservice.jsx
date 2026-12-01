@@ -1,5 +1,5 @@
 
-import axios from "axios";
+import {api} from "../../api.js"
 import { useCallback, useEffect, useState } from "react";
 import ServiceCreate from "./servicecreate";
 import ServiceOption from "./serviceoption";
@@ -31,8 +31,8 @@ export default function SearchMyservice() {
     if (!userId || !token) return;
 
     try {
-      const response = await axios.get(
-        `http://localhost:3000/api/searchmyservice/${userId}`,
+      const response = await api.get(
+        `/searchmyservice/${userId}`,
         {
           headers: { authorization: token },
         }
@@ -57,8 +57,8 @@ export default function SearchMyservice() {
     if (!confirmed) return;
 
     try {
-      await axios.delete(
-        `http://localhost:3000/api/removeservice/${id}`,
+      await api.delete(
+        `/removeservice/${id}`,
         {
           headers: { authorization: token },
           data: {

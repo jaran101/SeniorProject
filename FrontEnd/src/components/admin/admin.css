@@ -123,13 +123,19 @@
     display: flex;
     gap: 15px;
     padding: 10px 0px 0px 10px;
+    justify-content: flex-end;
+    margin-right: 20px;
 }
 .Leng_Data{
     background-color: rgb(255, 255, 255);
     width: fit-content;
+    height: 100px;
+    
     padding: 0px 5px 0px 5px;
-    height: 50px;
     display: flex;
+    flex-direction: column;
+    font-size: 20px;
+    justify-content: center;
     align-items: center;
     text-align: center;
     border-radius: 5px;
@@ -140,4 +146,40 @@
     size:30;
     color:#a67c5b; 
     stroke-width: 1.8; 
+}
+
+.Report_Container{
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    
+    padding: 120px;
+    box-sizing: border-box;
+}
+
+.Report_Section{
+    line-height: 10px;
+}
+
+.icon-boy{
+    size:30;
+    color:#a67c5b; 
+    margin-bottom: -10px;
+    stroke-width: 1.8; 
+}
+
+.AdminPage_Header{
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    height: 200px;
+    width: 75%;
+    border-radius: 0px 0px 0px 250px;
+    background-color: #c09877;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }

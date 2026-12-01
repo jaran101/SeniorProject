@@ -1,14 +1,13 @@
 import { useRef, useEffect, useState } from "react";
 import generatePayload from "promptpay-qr";
 import { QRCodeCanvas } from "qrcode.react";
-
-import axios from "axios";
+import { api } from "../api";
 import "./QrTest.css";
 import { getStatusText } from "../utils/orderStatus";
 function QrTest({ orderId, onClose, onUploaded }) {
   const [phone, setPhone] = useState(""); // เปลี่ยนเป็นเลขของคุณ
   const [amount, setAmount] = useState(1);
-  const payload = generatePayload(phone, { amount });
+  const payload = phone ? generatePayload(phone, { amount }) : "";
   const [order, setOrder] = useState(null);
   const [tech_id, setTech_id] = useState(null);
   const [techName, setTechName] = useState(null);
@@ -16,16 +15,14 @@ function QrTest({ orderId, onClose, onUploaded }) {
   const token = localStorage.getItem("token");
   const fileRef = useRef(null);
   const [slip, setSlip] = useState(null); // เก็บไฟล์ที่เลือก
-  const [showSlipImage,setShowSlipImage]=useState(null);
+  const [showSlipImage, setShowSlipImage] = useState(null);
   const [preview, setPreview] = useState(null); // เก็บ URL ไว้โชว์ตัวอย่าง
-  console.log("orderId:", orderId)
+  console.log("orderId:", orderId);
   useEffect(() => {
     if (!orderId) return;
     const fetchOrder = async () => {
       try {
-        const response = await axios.get(
-          `http://localhost:3000/api/readuserorder/${orderId}`,
-        );
+        const response = await api.get(`/readuserorder/${orderId}`);
         setOrder(response.data.result);
         setAmount(response.data.result[0]?.Final_Price || 1); // ตั้งค่า amount จาก Final_Price ของ order
         setTech_id(response.data.result[0]?.Tech_Id);
@@ -41,12 +38,10 @@ function QrTest({ orderId, onClose, onUploaded }) {
     if (!tech_id) return;
     const fetchTech = async () => {
       try {
-        const response = await axios.get(
-          `http://localhost:3000/api/readprofile/${tech_id}`,
-        );
+        const response = await api.get(`/readprofile/${tech_id}`);
         const { PromptPay_Id, First_Name, Last_Name } = response.data.result;
         setTechName(`${First_Name} ${Last_Name}`);
-        setPhone(PromptPay_Id);
+        setPhone(PromptPay_Id || "");
       } catch (err) {
         console.error("Error fetching order:", err);
       }
@@ -119,133 +114,137 @@ function QrTest({ orderId, onClose, onUploaded }) {
   const handleSelectSlip = (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    setSlip(file)
-    setPreview(URL.createObjectURL(file))
-  }
+    setSlip(file);
+    setPreview(URL.createObjectURL(file));
+  };
 
-
-
-  const handleUploadSlip = async() => {
+  const handleUploadSlip = async () => {
     if (!preview) return;
-        const user = JSON.parse(localStorage.getItem("user"));
+    const user = JSON.parse(localStorage.getItem("user"));
+
     const formData = new FormData();
-    formData.append("Order_Id",orderId)
+    formData.append("Order_Id", orderId);
     formData.append("Users_Id", user?.payload?.id);
     formData.append("file", slip);
+
     try {
-        const response = await axios.post("http://localhost:3000/api/uploadslip", formData, {
-      headers: { authorization: localStorage.getItem("token") },
-    });
-    console.log(response.data.result)
-    alert("ส่งสลิปแล้ว");
-   onUploaded();   // สั่งให้ User ดึง payment ใหม่
-    onClose();  
+      const response = await api.post("/uploadslip", formData, 
+        {
+        headers: { authorization: localStorage.getItem("token") },
+      });
+      console.log(response.data.result);
+      alert("ส่งสลิปแล้ว");
+      onUploaded(); // สั่งให้ User ดึง payment ใหม่
+      onClose();
     } catch (err) {
       alert(err.response?.data?.message || "ส่งสลิปไม่สำเร็จ");
-      console.log(err.response?.data?.message || "ส่งสลิปไม่สำเร็จ"); 
+      console.log(err.response?.data?.message || "ส่งสลิปไม่สำเร็จ");
     }
   };
 
-    const fetchPayments = async () => {
-        try{
-          const response = await axios.get(`http://localhost:3000/api/readpayment/${orderId}`,
-                        {
-              params: { Users_Id: localUserId },
-              headers: { authorization: token },
-            },
-          )
-          setShowSlipImage(response.data.result)
-          console.log("Show",showSlipImage)
-        }catch(err){
-          console.log(err.response?.data?.message || err.message);
-        }
-    };
+  const fetchPayments = async () => {
+    try {
+      const response = await api.get(`/readpayment/${orderId}`, {
+        params: { Users_Id: localUserId },
+        headers: { authorization: token },
+      });
+      setShowSlipImage(response.data.result);
+      // console.log("Show",showSlipImage)
+    } catch (err) {
+      console.log(err.response?.data?.message || err.message);
+    }
+  };
 
   useEffect(() => {
     fetchPayments();
   }, [orderId]);
 
-return (
-  <div className="QrPage">
-    <div className="divHead">
-          <h2>FixChang Prompay</h2>
-    </div>
-
-    <div style={{ marginTop: 16 }}>
-      <QRCodeCanvas
-        id="qr-canvas"
-        value={payload}
-        size={300}
-        style={{ width: 200, height: 200 }}
-        level="H"
-        imageSettings={{
-          src: "/imagesPrompay.png",
-          height: 60,
-          width: 60,
-          excavate: true,
-        }}
-      />
-    </div>
-        <div className="QR_Detail">
-    <div>{techName}</div>
-    <div>
-      <label>เลขพร้อมเพย์: {phone} </label>
-    </div>
-    <div>
-      <label>ยอดเงิน: </label>
-      {amount} บาท
-    </div>
-    </div>
-    <p>
-      หลังจากทำการชำระเงินแล้วอย่าลืมส่งใบเสร็จการชำระเงินเพื่อเป็นหลักฐานให้ช่างด้วยนะครับ
-    </p>
-      
-      <div>
-    <button onClick={handleDownload} className="Button_DownLoad">
-      ดาวน์โหลด QR
-    </button>
-    <input
-      type="file"
-      accept="image/*"
-      ref={fileRef}
-      onChange={handleSelectSlip}
-      hidden
-    />
-    <button className="Immage_Import" onClick={() => fileRef.current.click()}>เลือกไฟล์</button>
-</div>
-    {preview && (
-      <div >
-        <div className="div_Slip_Button">
-
-        <button onClick={() => setPreview(null)} className="Slip_close">x</button>
-        <button className="Upload_Slip" onClick={handleUploadSlip}>อัปโหลดสลิป</button>
-        
-        </div>
-
-        <div> 
-          <img src={preview} alt="" className="Slip_Image" />
-        </div>
-      
-
-
+  console.log("phone", phone);
+  return (
+    <div className="QrPage">
+      <div className="divHead">
+        <h2>FixChang Prompay</h2>
       </div>
-    )}
-      {showSlipImage?.Slip_Image && (
-  <div>
-    <div className="RejectText">
-    <p>สลิปที่ส่งไปแล้ว</p>
-     <p>สถานะ:{getStatusText(showSlipImage.Status)}</p>
-     <p>สาเหตุ:{showSlipImage.Reject_Reason}</p>  
+
+      <div style={{ marginTop: 16 }}>
+        <QRCodeCanvas
+          id="qr-canvas"
+          value={payload}
+          size={300}
+          style={{ width: 200, height: 200 }}
+          level="H"
+          imageSettings={{
+            src: "/imagesPrompay.png",
+            height: 60,
+            width: 60,
+            excavate: true,
+          }}
+        />
+      </div>
+      <div className="QR_Detail">
+        <div>{techName}</div>
+        <div>
+          <label>เลขพร้อมเพย์: {phone} </label>
         </div>
-      <img
-      src={`http://localhost:3000/uploads/${showSlipImage.Slip_Image}`}
-      alt=""
-      className="Slip_Image"
-    />
-  </div>
-)}
-  </div>
-);
+        <div>
+          <label>ยอดเงิน: </label>
+          {amount} บาท
+        </div>
+      </div>
+      <p>
+        หลังจากทำการชำระเงินแล้วอย่าลืมส่งใบเสร็จการชำระเงินเพื่อเป็นหลักฐานให้ช่างด้วยนะครับ
+      </p>
+
+      <div>
+        <button onClick={handleDownload} className="Button_DownLoad">
+          ดาวน์โหลด QR
+        </button>
+        <input
+          type="file"
+          accept="image/*"
+          ref={fileRef}
+          onChange={handleSelectSlip}
+          hidden
+        />
+        <button
+          className="Immage_Import"
+          onClick={() => fileRef.current.click()}
+        >
+          เลือกไฟล์
+        </button>
+      </div>
+      {preview && (
+        <div>
+          <div className="div_Slip_Button">
+            <button onClick={() => setPreview(null)} className="Slip_close">
+              x
+            </button>
+            <button className="Upload_Slip" onClick={handleUploadSlip}>
+              อัปโหลดสลิป
+            </button>
+          </div>
+
+          <div>
+            <img src={preview} alt="" className="Slip_Image" />
+          </div>
+        </div>
+      )}
+      {showSlipImage?.Slip_Image && (
+        <div>
+          <div className="RejectText">
+            <p>สลิปที่ส่งไปแล้ว</p>
+            <p>สถานะ:{getStatusText(showSlipImage.Status)}</p>
+            <p>สาเหตุ:{showSlipImage.Reject_Reason}</p>
+          </div>
+          <img
+            src={`http://localhost:3000/uploads/${showSlipImage.Slip_Image}`}
+            alt=""
+            className="Slip_Image"
+          />
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default QrTest;

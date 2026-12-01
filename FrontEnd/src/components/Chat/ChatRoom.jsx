@@ -4,7 +4,8 @@ import PriceOfferModal from "./PriceOfferModal";
 import Boq from "./Boq.jsx"
 import "./ChatRoom.css"
 import useMatchedOrder from "./useMatchedOrder";
-import axios from "axios";
+import{api} from "../../api.js"
+
 export default function ChatRoom({ room, messages, onSendMessage, currentUserId, isTechnician, 
   onSendOffer,onAcceptOffer, onRejectOffer, showOfferModal, setShowOfferModal, otherUserId }) {
 //state-useState------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -105,7 +106,7 @@ function formatDate(dateString) {
 const handleViewBoq = async(msg)=>{
   try{
 
-    const response = await axios.get(`http://localhost:3000/api/readboqorder/${msg}`);
+    const response = await api.get(`/readboqorder/${msg}`);
     // setViewingBoq(response.data.result);
     console.log(response.data.result)
          navigate(`/BOQPreview`,{state:{items:mapItemsForPdf(response.data.result.Items)}});

@@ -6,6 +6,7 @@ html, body, #root {
    box-sizing: border-box;     
   overflow-x: hidden; 
    scrollbar-width: none;
+   scroll-behavior: smooth;
 }
 *, *::before, *::after {
   box-sizing: border-box;      
@@ -69,13 +70,4 @@ body,
 .content-body {
     flex: 1;
     min-width: 0;
-}
-
-.layout {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-.layout main {
-  flex: 1;
 }

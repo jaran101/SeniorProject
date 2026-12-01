@@ -1,11 +1,12 @@
 
 
 body{
-    background-color: antiquewhite;
+      background-color: antiquewhite;
       height: 100%;
   margin: 0;
   padding: 0;
   overflow-y: hidden;
+  scroll-behavior: smooth;
 
 }
 
