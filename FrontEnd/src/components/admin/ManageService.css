@@ -1,0 +1,110 @@
+/* พื้นที่หลักของหน้าจัดการบริการ */
+.Service-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 25px;
+  box-sizing: border-box;
+  /* background-color: #f8f5f0; */
+  border-radius: 12px;
+}
+
+/* หัวข้อ */
+.Service-container h1 {
+  width: 100%;
+  margin: 0 0 25px;
+  color: #000000;
+  font-size: 26px;
+  text-align: center;
+}
+
+/* พื้นที่แสดงรายการบริการทั้งหมด */
+.Div-service {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  background-color: #ffffff;
+  padding: 20px;
+  width: 100%;
+}
+
+/* การ์ดบริการแต่ละรายการ */
+.Service-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #e8ddd2;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.Service-list:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.13);
+}
+
+/* รูปภาพบริการ */
+.Service-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  margin: 0;
+  background-color: #eee;
+}
+
+/* ข้อมูลภายในการ์ด */
+.Service-list p {
+  margin: 7px 16px;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ชื่อบริการ */
+.Service-list p:first-of-type {
+  margin-top: 15px;
+  color: #8b6347;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ข้อมูลผู้ให้บริการ */
+.Service-list p:last-child {
+  margin-bottom: 18px;
+}
+
+/* หน้าจอ Tablet */
+@media (max-width: 768px) {
+  .Service-container {
+    padding: 15px;
+  }
+
+  .Div-service {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+  }
+
+  .Service-image {
+    height: 180px;
+  }
+}
+
+/* หน้าจอมือถือ */
+@media (max-width: 480px) {
+  .Service-container {
+    padding: 10px;
+  }
+
+  .Div-service {
+    grid-template-columns: 1fr;
+  }
+
+  .Service-container h1 {
+    font-size: 22px;
+  }
+}

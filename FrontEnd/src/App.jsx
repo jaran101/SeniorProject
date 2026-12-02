@@ -29,7 +29,7 @@ import Slip from "./components/slip.jsx";
 import ChatContainer from "./components/Chat/ChatContainer";
 import ViewProfile from "./components/view/viewProfile";
 import Report from "./components/Report.jsx"
-import MenageUser from "./components/admin/MenageUser.jsx";
+import ManageUser from "./components/admin/ManageUser.jsx";
 import ReadeReport from "./components/admin/ReadeReport.jsx";
 import "./components/service/servicecreate.css";
 import "./components/bar/header.css";
@@ -112,7 +112,7 @@ export default function App() {
           <Route path="/slip" element={<Layout><Slip /></Layout>} />
           <Route path="/report" element={<Layout><Report/></Layout>} />
           <Route path="/readreport" element={<><ReadeReport/></>}/>
-          <Route path="/MenageUser" element={<><MenageUser/></>}/>
+          <Route path="/ManageUser" element={<><ManageUser/></>}/>
         </Routes>
       </div>
     </div>

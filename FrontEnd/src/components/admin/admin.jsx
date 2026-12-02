@@ -3,19 +3,39 @@ import { api } from "../../api";
 import { UserRound, Package, ClipboardList, Flag } from "lucide-react";
 import "./admin.css";
 import ReadeReport from "./ReadeReport.jsx";
-import MenageUser from "./MenageUser.jsx";
+import ManageService from "./ManageService.jsx";
+import ManageUser from "./ManageUser.jsx";
 export default function Admin() {
   const [amountUser, setAmountUser] = useState(0);
   const [amountService, setAmountService] = useState(0);
   const [allUser, setAllUser] = useState([]);
   const [amountOrder, setAmountOrder] = useState([]);
+  const [page, setPage] = useState("ReadeReport");
+  const [pendingPage, setPendingPage] = useState(null);
+  const [animate, setAnimate] = useState(true);
+  const [AllService, setAllService] = useState([]);
   const [Report, setReport] = useState([]);
-
+  const [ProfileData, setProfileData] = useState({});
   const Id = JSON.parse(localStorage.getItem("user"))?.payload?.id;
   const token = localStorage.getItem("token");
 
+  const changePage = (newPage) => {
+  if (newPage === page || pendingPage) return;
 
+  setPendingPage(newPage);
+  setAnimate(false);
+};
 
+  const handleTransitionEnd = (event) => {
+  if (event.target !== event.currentTarget) return;
+  if (event.propertyName !== "opacity") return;
+
+  if (pendingPage) {
+    setPage(pendingPage);
+    setPendingPage(null);
+    setAnimate(true);
+  }
+};
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -25,7 +45,7 @@ export default function Admin() {
           allUserResponse,
           orderResponse,
           reportResponse,
-          
+          profileResponse,
         ] = await Promise.all([
           api.get("/amountuser"),
           api.get("/listservice"),
@@ -34,13 +54,18 @@ export default function Admin() {
           api.get(`/listmyreport/${Id}`, {
             headers: { authorization: token },
           }),
+          api.get(`/readmyprofile/${Id}`, {
+            headers: { authorization: token },
+          }),
         ]);
 
         setAmountUser(userResponse.data.result);
         setAmountService(serviceResponse.data.result.length);
         setAllUser(allUserResponse.data.result);
         setAmountOrder(orderResponse.data.result);
+        setAllService(serviceResponse.data.result);
         setReport(reportResponse.data.result);
+        setProfileData(profileResponse.data.result);
       } catch (error) {
         console.error(
           "เกิดข้อผิดพลาด:",
@@ -54,27 +79,33 @@ export default function Admin() {
     }
   }, [Id]);
 
-
-  console.log("Report:", Report);
-
-
   return (
     <div className="AdminPage">
       <div style={{ display: "flex", justifyContent: "end" }}>
         <div className="AdminPage_Header">
-          
+          <div className="AdminPage_Header_Container">
+            <img
+              className="img_Admin"
+              src={`http://localhost:3000/uploads/${ProfileData?.Avatar}`}
+              alt=""
+            />
+            <h1>
+              {" "}
+              {ProfileData?.First_Name} {ProfileData?.Last_Name}
+            </h1>
+            <h2>{ProfileData?.Role}</h2>
+          </div>
         </div>
       </div>
       <div className="Data_Length">
-
-        <div className="Leng_Data">
+        <div className="Leng_Data" onClick={() => changePage("ManageUser")}>
           <UserRound className="icon-boy" />
-          <p>จำนวนผู้ใช้งาน: {amountUser} คน</p>
+          <p>ผู้ใช้งานทั้งหมด: {amountUser} คน</p>
         </div>
 
-        <div className="Leng_Data">
+        <div className="Leng_Data" onClick={() => changePage("Service")}>
           <Package className="icon-boy" />
-          <p>จำนวนบริการ: {amountService} งาน</p>
+          <p>บริการทั้งหมด: {amountService} งาน</p>
         </div>
 
         <div className="Leng_Data">
@@ -82,18 +113,29 @@ export default function Admin() {
           <p>คำสั่งทั้งหมด: {amountOrder.length} งาน</p>
         </div>
 
-        <div className="Leng_Data">
+        <div className="Leng_Data" onClick={() => changePage("ReadeReport")}>
           <Flag className="icon-boy" />
-          <p>จำนวนคำร้อง: {Report.length} รายการ</p>
+          <p>คำร้องทั้งหมด: {Report.length} รายการ</p>
         </div>
       </div>
+      {/* section for ShowOtherPages */}
 
-      <div className="Report_Section">
+      <div
+        className={animate ? "page-animation active" : "page-animation"}
+        onTransitionEnd={handleTransitionEnd}
+      >
+        {page === "ReadeReport" && (
+          <ReadeReport Report={Report} token={token} />
+        )}
 
-        <ReadeReport Report={Report}  token={token} />
-      </div>
-      <div>
-        <MenageUser allUser={allUser} token={token} />
+        {page === "ManageUser" && (
+          <ManageUser allUser={allUser} token={token} />
+        )}
+        {(
+          page ==="Service" && (
+            <ManageService allService={AllService} token={token} />
+          )
+        )}
       </div>
     </div>
   );
