@@ -1,7 +1,15 @@
 import "./ManageService.css";
-
+import {api } from "../../api.js";
 export default function ManageService({ allService = [], token }) {
-  console.log(allService);
+
+  // const handleDeleteService = async (serviceId) => {
+  //   try {
+  //     const response = 
+  //   }catch (error) {
+  //     console.error("Error deleting service:", error);
+  //   }
+  // };
+
 
   return (
     <div className="Service-container">

@@ -112,6 +112,7 @@
 /* ปุ่มด้านล่าง */
 .sidebar-bottom {
   margin-top: auto;
+  display: flex;
 }
 
 /* พื้นหลังมืด */
@@ -131,4 +132,20 @@
 .sidebar-overlay.show {
   opacity: 1;
   visibility: visible;
+}
+
+
+.sidebar-logout {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-logout:hover {
+  background-color: #f3e5d5;
 }

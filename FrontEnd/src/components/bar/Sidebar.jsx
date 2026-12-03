@@ -8,13 +8,14 @@ import {
   House,
   UserRound,
   MessageCircle,
-  ClipboardList,
+  LogOut,
   Search,
   BriefcaseBusiness,
   ChevronsRight,
   ChevronsLeft,
   MapPin,
   ShieldCheck,
+  LogOutIcon,
 } from "lucide-react";
 
 import Logout from "../Logout";
@@ -57,37 +58,50 @@ export default function Sidebar() {
     setIsOpen(false);
   };
 
-  // รายการเมนู
-  const menuItems = [
-    {
-      name: "หน้าหลัก",
-      path: "/",
-      icon: House,
-    },
-    {
-      name: "บัญชีของฉัน",
-      path: "/profile",
-      icon: UserRound,
-    },
-    {
-      name: "ข้อความ",
-      path: "/chat",
-      icon: MessageCircle,
-    },
+    // ฟังก์ชัน Logout
+const handleLogout = () => {
+  localStorage.removeItem("user");
+  localStorage.removeItem("token");
 
-    {
-      name: "จัดการบริการ",
-      path: "/listservice",
-      icon: BriefcaseBusiness,
-    },
+  setIsLogin(false);
+  alert("Logout successful!");
 
-
-    {
-      name: "ผู้ดูแลระบบ",
-      path: "/admin",
-      icon: ShieldCheck,
-    },
-  ];
+  window.location.href = "/";
+};
+// รายการเมนู
+const menuItems = [
+  {
+    name: "หน้าหลัก",
+    path: "/",
+    icon: House,
+  },
+  {
+    name: "บัญชีของฉัน",
+    path: "/profile",
+    icon: UserRound,
+  },
+  {
+    name: "ข้อความ",
+    path: "/chat",
+    icon: MessageCircle,
+  },
+  {
+    name: "จัดการบริการ",
+    path: "/listservice",
+    icon: BriefcaseBusiness,
+  },
+  {
+    name: "ผู้ดูแลระบบ",
+    path: "/admin",
+    icon: ShieldCheck,
+  },
+  {
+    name: "LogOut",
+    path: null,
+    onClick: handleLogout,
+    icon: LogOut,
+  },
+];
 
   return (
   <>
@@ -122,31 +136,51 @@ export default function Sidebar() {
           <p>ยังไม่ได้เข้าสู่ระบบ</p>
         )}
       </div>
-{user &&(
-      <nav className="sidebar-menu">
-        {menuItems.map((item) => {
-          const Icon = item.icon;
+{user && (
+  <nav className="sidebar-menu">
+    {menuItems.map((item, index) => {
+      const Icon = item.icon;
 
-          return (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              onClick={closeSidebar}
-              className={({ isActive }) =>
-                isActive ? "sidebar-link active" : "sidebar-link"
-              }
-            >
-              <Icon size={20} />
-              <span>{item.name}</span>
-            </NavLink>
-          );
-        })}
-      </nav>
+      // กรณีเป็นเมนู Logout
+      if (item.onClick) {
+        return (
+          <button
+            key={item.name}
+            className="sidebar-link sidebar-logout"
+            onClick={() => {
+              item.onClick();
+              closeSidebar();
+            }}
+          >
+            <Icon size={20} />
+            <span>{item.name}</span>
+          </button>
+        );
+      }
+
+      // กรณีเป็นเมนูทั่วไป
+      return (
+        <NavLink
+          key={item.path}
+          to={item.path}
+          onClick={closeSidebar}
+          className={({ isActive }) =>
+            isActive ? "sidebar-link active" : "sidebar-link"
+          }
+        >
+          <Icon size={20} />
+          <span>{item.name}</span>
+        </NavLink>
+      );
+    })}
+  </nav>
 )}
 
       <div className="sidebar-bottom">
         {isLogin ? (
-          <Logout />
+            <div>
+              dsa
+              </div>
         ) : (
           <NavLink
             to="/lar"

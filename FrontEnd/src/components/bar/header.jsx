@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import useUser from "../hooks/useUser";
 import isTokenExpired from "../../utils/isTokenExpired";
-
+import { House, UserRound, MessageCircle, Flag, LogOut } from "lucide-react";
+import Logout from "../Logout";
 export default function Header() {
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
@@ -55,6 +56,13 @@ export default function Header() {
     };
   }, []);
 
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    alert("Logout successful!");
+    window.location.href = "/"; // Redirect to login page
+  };
+
   return (
     <header className={`header ${scrolled ? "scrolled" : ""}`}>
       <div className="header-brand">
@@ -72,26 +80,41 @@ export default function Header() {
       </div>
 
       <div className="menu">
-        {user ?(
-           <div>
-        <button className="Button_Home" onClick={() => navigate("/")}>
-          Home
-        </button>
+        {user ? (
+          <div>
+            <button className="Button_Home" onClick={() => navigate("/")}>
+              <House size={20} />
+              Home
+            </button>
 
-        <button className="Button_Home" onClick={() => navigate("/profile")}>
-          บัญชี
-        </button>
+            <button
+              className="Button_Home"
+              onClick={() => navigate("/profile")}
+            >
+              <UserRound size={20} />
+              บัญชี
+            </button>
 
-        <button className="Button_Home" onClick={() => navigate("/chat")}>
-          ข้อความ
-        </button>
-        <button className="Button_Home" onClick={() => navigate("/report")}>
-          รายงาน
-        </button>
-       </div>
-        ):(<div className="menu">
-          <button className="Button_Home" onClick={() => navigate("/lar")} >login</button>
-        </div>)}
+            <button className="Button_Home" onClick={() => navigate("/chat")}>
+              <MessageCircle size={20} />
+              ข้อความ
+            </button>
+            <button className="Button_Home" onClick={() => navigate("/report")}>
+              <Flag size={20} />
+              รายงาน
+            </button>
+            <button className="Button_Home" onClick={handleLogout}>
+              <LogOut size={20} />
+              LogOut
+            </button>
+          </div>
+        ) : (
+          <div className="menu">
+            <button className="Button_Home" onClick={() => navigate("/lar")}>
+              login
+            </button>
+          </div>
+        )}
       </div>
     </header>
   );

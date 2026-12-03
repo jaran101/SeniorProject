@@ -6,7 +6,7 @@
   left: 0;
   width: 100%;
   z-index: 1000;
-
+  
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -29,7 +29,7 @@
 /* Header เมื่อเลื่อนลง */
 .header.scrolled {
   background-color: rgba(255, 255, 255, 0.90);
-
+  
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 
@@ -40,7 +40,7 @@
 .brand-name,
 .brand-user,
 .Button_Home {
-  color: rgb(0, 0, 0);
+  color: rgb(255, 255, 255);
   transition: color 0.6s ease;
 }
 
@@ -67,7 +67,7 @@
   padding: 8px 18px;
   border-radius: 8px;
   cursor: pointer;
-
+  color: aliceblue;
   transition:
     color 0.6s ease,
     background-color 0.3s ease;

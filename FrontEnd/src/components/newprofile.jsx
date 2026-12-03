@@ -178,14 +178,18 @@ export default function Newprofile() {
             value={birthday} 
             onChange={(e) => setBirthday(e.target.value)} 
           />
+         
+         
           {errors.birthday && <p className="err-msg">{errors.birthday}</p>}
         </div>
       </div>
 
 
       {/* --- ตัวเลือกอัปโหลดรูปภาพ --- */}
-      <input type="file" accept="image/*" onChange={handleFileChange} />
+      <input hideen type="file" accept="image/*" onChange={handleFileChange} />
       {avatar && <p>เลือกไฟล์: {avatar.name}</p>}
+      {avatar && <img className="avatar-preview" src={URL.createObjectURL(avatar)} alt="Preview" />}
+
     </div>
 
     {/* --- ปุ่มบันทึกข้อมูล --- */}

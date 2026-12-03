@@ -1,12 +1,48 @@
 import React from "react";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, UserPlus} from "lucide-react";
 import "./ManageUser.css";
-
+import { useState } from "react";
+import AddUser from "./AddUser";
+import { api } from "../../api.js";
 export default function ManageUser({ allUser = [] }) {
+  const [users, setUsers] = React.useState(allUser);
+  const [showAddUser, setShowAddUser] = useState(false);
+  const HandleDelete = async (userId) => {
+    try {
+      const Users_Id = JSON.parse(localStorage.getItem("user"))?.payload?.id;
+
+      const response = await api.delete("/removeuser", {
+        data: {
+          Users_Id: Users_Id,
+          DeleteUser_Id: userId,
+        },
+        headers: {
+          authorization: localStorage.getItem("token"),
+        },
+      });
+
+      if (response.status === 200) {
+        alert("ลบผู้ใช้งานสำเร็จ");
+
+        setUsers((prevUsers) =>
+          prevUsers.filter((user) => user.Users_Id !== Number(userId)),
+        );
+      }
+    } catch (error) {
+      console.error("Error deleting user:", error);
+      alert(error.response?.data?.message || "เกิดข้อผิดพลาดในการลบผู้ใช้งาน");
+    }
+  };
+
   return (
     <div className="table-container">
       <h1>รายชื่อผู้ใช้งาน</h1>
-
+    <div className="user-filter">
+      <button className="add-user-btn" onClick={() => setShowAddUser(true)}>
+        <UserPlus size={18} />
+        เพิ่มผู้ใช้งาน
+      </button>
+    </div>
       <div className="table-scroll">
         <table className="table_user">
           <thead>
@@ -77,6 +113,19 @@ export default function ManageUser({ allUser = [] }) {
           </tbody>
         </table>
       </div>
+      {showAddUser && (
+  <AddUser
+    onClose={() => setShowAddUser(false)}
+    onUserAdded={(newUser) => {
+      if (newUser) {
+        setUsers((prevUsers) => [
+          newUser,
+          ...prevUsers,
+        ]);
+      }
+    }}
+  />
+)}
     </div>
   );
 }
