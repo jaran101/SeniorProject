@@ -4,7 +4,7 @@ import { api } from "../../api.js";
 import { object, string, ref } from "yup";
 import { X, UserPlus, Eye, EyeOff } from "lucide-react";
 import "./AddUser.css";
-
+import CreateNewUser from "./CreateNewUser.jsx";
 export default function AddUser({ onClose, onUserAdded }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -15,7 +15,7 @@ export default function AddUser({ onClose, onUserAdded }) {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-
+  const [show,setShow]=useState(true);
   // Schema ตรวจสอบข้อมูล
   const addUserSchema = object().shape({
     Email: string()
@@ -77,6 +77,7 @@ export default function AddUser({ onClose, onUserAdded }) {
 
         // ปิด Modal
         onClose();
+        setShow(true)
       }
 
     } catch (error) {
@@ -235,6 +236,7 @@ export default function AddUser({ onClose, onUserAdded }) {
           </button>
         </div>
       </div>
+
     </div>
   );
 }

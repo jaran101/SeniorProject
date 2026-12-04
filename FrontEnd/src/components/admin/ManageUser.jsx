@@ -1,12 +1,15 @@
 import React from "react";
-import { Pencil, Trash2, UserPlus} from "lucide-react";
+import { Pencil, Trash2, UserPlus, FileUser } from "lucide-react";
 import "./ManageUser.css";
 import { useState } from "react";
 import AddUser from "./AddUser";
 import { api } from "../../api.js";
-export default function ManageUser({ allUser = [] }) {
+import CreateNewUser from "./CreateNewUser.jsx";
+export default function ManageUser({ allUser, token, fetchData }) {
   const [users, setUsers] = React.useState(allUser);
+  const [idProfile, setIdProfile] = useState(0);
   const [showAddUser, setShowAddUser] = useState(false);
+  const [ShowAddProfile, setSowAddProfile] = useState(false);
   const HandleDelete = async (userId) => {
     try {
       const Users_Id = JSON.parse(localStorage.getItem("user"))?.payload?.id;
@@ -34,15 +37,20 @@ export default function ManageUser({ allUser = [] }) {
     }
   };
 
+  const handleNewProfile = (id) => {
+    setSowAddProfile(true);
+    setIdProfile(id);
+  };
+
   return (
     <div className="table-container">
       <h1>รายชื่อผู้ใช้งาน</h1>
-    <div className="user-filter">
-      <button className="add-user-btn" onClick={() => setShowAddUser(true)}>
-        <UserPlus size={18} />
-        เพิ่มผู้ใช้งาน
-      </button>
-    </div>
+      <div className="user-filter">
+        <button className="add-user-btn" onClick={() => setShowAddUser(true)}>
+          <UserPlus size={18} />
+          เพิ่มผู้ใช้งาน
+        </button>
+      </div>
       <div className="table-scroll">
         <table className="table_user">
           <thead>
@@ -66,17 +74,17 @@ export default function ManageUser({ allUser = [] }) {
 
                   <td>
                     <div className="text-ellipsis">
-                      {user.Profile?.First_Name}
+                      {user.Profile ? user.Profile?.First_Name : "ไม่พบข้อมูล"}
                     </div>
                   </td>
 
                   <td>
                     <div className="text-ellipsis">
-                      {user.Profile?.Last_Name}
+                      {user.Profile ? user.Profile?.Last_Name : "ไม่พบข้อมูล"}
                     </div>
                   </td>
 
-                  <td>{user.Profile?.Phone}</td>
+                  <td>{user.Profile ? user.Profile?.Phone : "ไม่พบข้อมูล"}</td>
 
                   <td>
                     <div className="text-ellipsis">{user.Email}</div>
@@ -86,11 +94,19 @@ export default function ManageUser({ allUser = [] }) {
 
                   <td>
                     <div>
-                      <Pencil
-                        className="Edit_Icon"
-                        size={18}
-                        onClick={() => HandleEdit(user.Users_Id)}
-                      />
+                      {user.Profile ? (
+                        <Pencil
+                          className="Edit_Icon"
+                          size={18}
+                          onClick={() => HandleEdit(user.Users_Id)}
+                        />
+                      ) : (
+                        <FileUser
+                          className="Edit_Icon"
+                          size={19}
+                          onClick={() => handleNewProfile(user.Users_Id)}
+                        />
+                      )}
                     </div>
                   </td>
 
@@ -114,18 +130,22 @@ export default function ManageUser({ allUser = [] }) {
         </table>
       </div>
       {showAddUser && (
-  <AddUser
-    onClose={() => setShowAddUser(false)}
-    onUserAdded={(newUser) => {
-      if (newUser) {
-        setUsers((prevUsers) => [
-          newUser,
-          ...prevUsers,
-        ]);
-      }
-    }}
-  />
-)}
+        <AddUser
+          onClose={() => setShowAddUser(false)}
+          onUserAdded={(newUser) => {
+            if (newUser) {
+              setUsers((prevUsers) => [newUser, ...prevUsers]);
+            }
+          }}
+        />
+      )}
+      {ShowAddProfile && (
+        <CreateNewUser
+          id={idProfile}
+          onClose={() => setSowAddProfile(false)}
+          fetchData={fetchData}
+        />
+      )}
     </div>
   );
 }

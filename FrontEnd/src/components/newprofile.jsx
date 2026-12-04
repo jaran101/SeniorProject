@@ -75,7 +75,7 @@ export default function Newprofile() {
 
     try {
       // ขั้นตอนที่ 1 — สร้าง Profile
-      await api.post("newprofile",
+      await api.post("/newprofile",
         {
           Users_Id: id,
           First_Name: firstName,

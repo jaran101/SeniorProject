@@ -97,7 +97,6 @@ const menuItems = [
   },
   {
     name: "LogOut",
-    path: null,
     onClick: handleLogout,
     icon: LogOut,
   },
@@ -179,7 +178,6 @@ const menuItems = [
       <div className="sidebar-bottom">
         {isLogin ? (
             <div>
-              dsa
               </div>
         ) : (
           <NavLink

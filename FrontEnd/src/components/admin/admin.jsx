@@ -20,60 +20,60 @@ export default function Admin() {
   const token = localStorage.getItem("token");
 
   const changePage = (newPage) => {
-  if (newPage === page || pendingPage) return;
+    if (newPage === page || pendingPage) return;
 
-  setPendingPage(newPage);
-  setAnimate(false);
-};
+    setPendingPage(newPage);
+    setAnimate(false);
+  };
 
   const handleTransitionEnd = (event) => {
-  if (event.target !== event.currentTarget) return;
-  if (event.propertyName !== "opacity") return;
+    if (event.target !== event.currentTarget) return;
+    if (event.propertyName !== "opacity") return;
 
-  if (pendingPage) {
-    setPage(pendingPage);
-    setPendingPage(null);
-    setAnimate(true);
-  }
-};
+    if (pendingPage) {
+      setPage(pendingPage);
+      setPendingPage(null);
+      setAnimate(true);
+    }
+  };
+  const fetchData = async () => {
+    try {
+      const [
+        userResponse,
+        serviceResponse,
+        allUserResponse,
+        orderResponse,
+        reportResponse,
+        profileResponse,
+      ] = await Promise.all([
+        api.get("/amountuser"),
+        api.get("/listservice"),
+        api.get("/listuser"),
+        api.get("/listorder"),
+        api.get(`/listmyreport/${Id}`, {
+          headers: { authorization: token },
+        }),
+        api.get(`/readmyprofile/${Id}`, {
+          headers: { authorization: token },
+        }),
+      ]);
+
+      setAmountUser(userResponse.data.result);
+      setAmountService(serviceResponse.data.result.length);
+      setAllUser(allUserResponse.data.result);
+      setAmountOrder(orderResponse.data.result);
+      setAllService(serviceResponse.data.result);
+      setReport(reportResponse.data.result);
+      setProfileData(profileResponse.data.result);
+    } catch (error) {
+      console.error(
+        "เกิดข้อผิดพลาด:",
+        error?.response?.data?.message || error.message,
+      );
+    }
+  };
+
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [
-          userResponse,
-          serviceResponse,
-          allUserResponse,
-          orderResponse,
-          reportResponse,
-          profileResponse,
-        ] = await Promise.all([
-          api.get("/amountuser"),
-          api.get("/listservice"),
-          api.get("/listuser"),
-          api.get("/listorder"),
-          api.get(`/listmyreport/${Id}`, {
-            headers: { authorization: token },
-          }),
-          api.get(`/readmyprofile/${Id}`, {
-            headers: { authorization: token },
-          }),
-        ]);
-
-        setAmountUser(userResponse.data.result);
-        setAmountService(serviceResponse.data.result.length);
-        setAllUser(allUserResponse.data.result);
-        setAmountOrder(orderResponse.data.result);
-        setAllService(serviceResponse.data.result);
-        setReport(reportResponse.data.result);
-        setProfileData(profileResponse.data.result);
-      } catch (error) {
-        console.error(
-          "เกิดข้อผิดพลาด:",
-          error?.response?.data?.message || error.message,
-        );
-      }
-    };
-
     if (Id) {
       fetchData();
     }
@@ -129,12 +129,10 @@ export default function Admin() {
         )}
 
         {page === "ManageUser" && (
-          <ManageUser allUser={allUser} token={token} />
+          <ManageUser allUser={allUser} token={token} fetchData={fetchData} />
         )}
-        {(
-          page ==="Service" && (
-            <ManageService allService={AllService} token={token} />
-          )
+        {page === "Service" && (
+          <ManageService allService={AllService} token={token} />
         )}
       </div>
     </div>

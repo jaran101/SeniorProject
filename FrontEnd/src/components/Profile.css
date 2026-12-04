@@ -33,9 +33,9 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  background: #E3C9A8;
+  background: #eba850;
   width: 100%;
-  padding: 3.5rem 5rem 0rem;
+  padding: 4.5rem 4.5rem 1rem;
   border-radius: 0 0 0px 0px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   box-sizing: border-box;      
@@ -72,10 +72,12 @@
 .profile-menu {
   display: flex;
   gap: 8px;
-  padding: 1rem 2rem;
+  padding: 1rem 3rem;
   /* background: #fff8f0; */
-    background: #E3C9A8;
+      background: #e7e5e18a;
+
   border-bottom: 0.5px solid #e0cdb8;
+  
 }
 
 /* ── Tab button ── */
@@ -85,7 +87,7 @@
   font-family: 'Kanit', sans-serif;
   font-size: 15px;
   font-weight: 300;
-  color: #6b5b45;
+  color: #050505;
   padding: 8px 18px;
   border-radius: 8px;
   cursor: pointer;
@@ -93,7 +95,7 @@
 }
 
 .profile-button:hover {
-  background: #fdf0e0;
+  background: #ffffff;
   color: #a67c5b;
 }
 
