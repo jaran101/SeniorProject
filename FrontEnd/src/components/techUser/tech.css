@@ -1,136 +1,524 @@
-.order-card {
-    display: flex;
+
+/* =================================
+   TECH ORDER CONTAINER
+================================= */
+
+.tech-order-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  /* ตรวจสอบความกว้างของพื้นที่จริง */
+  container-type: inline-size;
 }
 
-.Start_button {
-  background-color: #4caf50;
-  border-radius: 6px;
-  /* box-shadow: 0 2px 6px rgba(76, 175, 80, 0.4); */
-  border: none;
-  color: white;
-  padding: 6px 12px;
+
+/* =================================
+   DESKTOP TABLE
+================================= */
+
+.tech-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  border: 1px solid #eadfd3;
+  border-radius: 10px;
+  background-color: #ffffff;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.tech-order-table {
+  width: 100%;
+  min-width: 850px;
+
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  background-color: #ffffff;
+  font-family: "Kanit", sans-serif;
+}
+
+/* กำหนดความกว้างแต่ละคอลัมน์ */
+.tech-order-table th:nth-child(1) { width: 7%; }
+.tech-order-table th:nth-child(2) { width: 15%; }
+.tech-order-table th:nth-child(3) { width: 13%; }
+.tech-order-table th:nth-child(4) { width: 11%; }
+.tech-order-table th:nth-child(5) { width: 13%; }
+.tech-order-table th:nth-child(6) { width: 14%; }
+.tech-order-table th:nth-child(7) { width: 13%; }
+.tech-order-table th:nth-child(8) { width: 14%; }
+
+/* หัวตารางและข้อมูล */
+.tech-order-table th,
+.tech-order-table td {
+  padding: 12px 8px;
+
   text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 14px;
-  margin: 4px 2px;
+  vertical-align: middle;
+
+  border-bottom: 1px solid #eee5dc;
+
+  font-size: 13px;
+  font-family: "Kanit", sans-serif;
+}
+
+/* หัวตาราง */
+.tech-order-table th {
+  background-color: #f3d1b6;
+  color: #654832;
+
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ข้อมูล */
+.tech-order-table td {
+  color: #49413b;
+  font-weight: 300;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* สลับสีแถว */
+.tech-order-table tbody tr:nth-child(even) {
+  background-color: #fffcf9;
+}
+
+.tech-order-table tbody tr:hover {
+  background-color: #faf1e8;
+}
+
+/* =================================
+   ACTION BUTTONS
+================================= */
+
+.tech-action-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tech-order-table button,
+.tech-card-actions button {
+  font-family: "Kanit", sans-serif;
+  font-size: 12px;
+
+  border-radius: 6px;
+  padding: 7px 10px;
+
   cursor: pointer;
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out,
-    background-color 0.2s;
+  white-space: nowrap;
+
+  transition: 0.2s ease;
+}
+
+.tech-order-table button:hover,
+.tech-card-actions button:hover {
+  transform: translateY(-1px);
+}
+
+/* =================================
+   MOBILE CARD
+================================= */
+
+.tech-mobile-list {
+  display: none;
+  height: 500px;
+  overflow-y: scroll;
+  width: 100%;
+  min-width: 0;
+
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tech-order-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  background-color: #ffffff;
+  border: 1px solid #eadfd3;
+  border-radius: 12px;
+
+  padding: 15px;
+
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+}
+
+/* Card Header */
+
+.tech-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  padding-bottom: 11px;
+  margin-bottom: 12px;
+
+  border-bottom: 1px solid #eee5dc;
+
+  font-family: "Kanit", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #8b6347;
+}
+
+.tech-card-status {
+  background-color: #fff0dc;
+  color: #95612d;
+
+  padding: 4px 10px;
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Card Body */
+
+.tech-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.tech-card-info {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+
+  font-family: "Kanit", sans-serif;
+  font-size: 13px;
+}
+
+.tech-label {
+  color: #888888;
+  white-space: nowrap;
+}
+
+.tech-value {
+  color: #333333;
+  text-align: right;
+
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Card Actions */
+
+.tech-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 15px;
+  padding-top: 12px;
+
+  border-top: 1px solid #eee5dc;
+}
+
+.tech-card-actions button {
+  flex: 1 1 110px;
+  min-width: 0;
+}
+
+/* =================================
+   TABLET / NARROW CONTENT AREA
+================================= */
+
+/* ใช้ความกว้างของกล่อง Tech จริง ไม่ใช่ความกว้างหน้าจอ */
+@container (max-width: 760px) {
+  .tech-table-wrapper {
+    display: none;
+  }
+
+  .tech-mobile-list {
+    display: flex;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+  .tech-order-card {
+    padding: 12px;
+  }
+
+  .tech-card-info {
+    grid-template-columns: 85px minmax(0, 1fr);
+    font-size: 12px;
+  }
+
+  .tech-card-actions {
+    flex-direction: column;
+  }
+
+  .tech-card-actions button {
+    width: 100%;
+    flex: none;
+    box-sizing: border-box;
+    padding: 9px;
+  }
+}
+
+
+
+/* =================================
+   ปุ่มรายละเอียด
+================================= */
+
+.Detail_Button {
+  background-color: #e8d2be;
+  color: #654832;
+
+  border: 1px solid #d9bea5;
+  border-radius: 7px;
+
+  padding: 8px 14px;
+
+  font-family: "Kanit", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.Detail_Button:hover {
+  background-color: #d8b99b;
+  border-color: #c7a17e;
+  color: #4e3525;
+  transform: translateY(-2px);
+}
+
+.Detail_Button:active {
+  transform: scale(0.97);
+}
+
+
+/* =================================
+   ปุ่มเริ่มงาน
+================================= */
+
+.Start_button {
+  background-color: #638b70;
+  color: #ffffff;
+
+  border: 1px solid #638b70;
+  border-radius: 7px;
+
+  padding: 8px 14px;
+
+  font-family: "Kanit", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .Start_button:hover {
-  background-color: #43a047;
-  box-shadow: 0 6px 14px rgba(76, 175, 80, 0.5);
+  background-color: #4f765c;
+  border-color: #4f765c;
   transform: translateY(-2px);
 }
 
 .Start_button:active {
-  box-shadow: 0 1px 3px rgba(76, 175, 80, 0.4);
-  transform: translateY(0);
+  transform: scale(0.97);
 }
 
-.Start_button:disabled {
-  background-color: #9ca3af;
-  box-shadow: none;
-  cursor: not-allowed;
-  transform: none;
-}
+
+/* =================================
+   ปุ่มเสร็จสิ้นงาน
+================================= */
 
 .Finis_Button {
-  background-color: #0f3d6e;
-  border-radius: 6px;
-  /* box-shadow: 0 2px 6px rgba(15, 61, 110, 0.4); */
-  border: none;
-  color: white;
-  padding: 6px 12px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 14px;
-  margin: 4px 2px;
+  background-color: #4d91a5;
+  color: #ffffff;
+
+  border: 1px solid #4d91a5;
+  border-radius: 7px;
+
+  padding: 8px 14px;
+
+  font-family: "Kanit", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+
   cursor: pointer;
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out,
-    background-color 0.2s;
+  transition: all 0.2s ease;
 }
 
 .Finis_Button:hover {
-  background-color: #14518f;
-  box-shadow: 0 6px 14px rgba(15, 61, 110, 0.5);
+  background-color: #39788b;
+  border-color: #39788b;
   transform: translateY(-2px);
 }
 
 .Finis_Button:active {
-  box-shadow: 0 1px 3px rgba(15, 61, 110, 0.4);
-  transform: translateY(0);
+  transform: scale(0.97);
 }
 
-.Finis_Button:disabled {
-  background-color: #9ca3af;
-  box-shadow: none;
-  cursor: not-allowed;
-  transform: none;
-}
 
-.Detail_Button{
-    border-radius: 3px;
-    border: none;
-    background-color: rgb(128, 128, 128);
-    color: rgb(255, 255, 255);
-    font-weight: 200;
-    padding: 4px;
-    font-size: 14px;
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out,
-    background-color 0.2s;
-}
-.Detail_Button:hover{
-    background-color: rgb(165, 162, 162);
-    color: rgb(255, 255, 255);
-    /* transition: all 0.4s ease-in-out; */
-    transform: scale(1.2);    
-      transform: translateY(-2px);
-        box-shadow: 0 6px 14px rgb(165, 162, 162,0.4);;
+/* =================================
+   ปุ่มตรวจสลิป
+================================= */
 
-
-}
 .CheckSlip {
-    background-color: rgb(212, 131, 8);
-    border-radius: 3px;
-    padding: 6px 12px;
-    border: none;
-    font-size: 14px;
-    color: rgb(255, 255, 255);
-    font-weight: 200;
-    padding: 4px;
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out,
-        background-color 0.2s;
+  background-color: #d69b43;
+  color: #ffffff;
+
+  border: 1px solid #d69b43;
+  border-radius: 7px;
+
+  padding: 8px 14px;
+
+  font-family: "Kanit", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .CheckSlip:hover {
-    transform: scale(1.2);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgb(165, 162, 162, 0.4);
-    padding: 4px;
-
+  background-color: #bd812d;
+  border-color: #bd812d;
+  transform: translateY(-2px);
 }
 
-.pay{
-  background-color: #3088e7;
-    border-radius: 3px;
-    padding: 6px 12px;
-    border: none;
-    font-size: 14px;
-    color: rgb(255, 255, 255);
-    font-weight: 200;
-    padding: 4px;
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out,
-        background-color 0.2s;
+.CheckSlip:active {
+  transform: scale(0.97);
+}
+
+
+/* =================================
+   ปุ่มชำระเงิน
+================================= */
+
+.pay {
+  background-color: #1f53e2;
+  color: #ffffff;
+
+  border: 1px solid #a67c5b;
+  border-radius: 7px;
+
+  padding: 8px 14px;
+
+  font-family: "Kanit", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .pay:hover {
-    transform: scale(1.2);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgb(165, 162, 162, 0.4);
-    padding: 4px;
+  background-color: #895f40;
+  border-color: #895f40;
+  transform: translateY(-2px);
+}
 
+.pay:active {
+  transform: scale(0.97);
+}
+
+
+/* =================================
+   SELECT ตรวจสอบงาน
+================================= */
+
+.user-order-select {
+  background-color: #fff8ee;
+  color: #654832;
+
+  border: 1px solid #d9bea5;
+  border-radius: 7px;
+
+  padding: 8px 12px;
+
+  font-family: "Kanit", sans-serif;
+  font-size: 13px;
+
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.user-order-select:hover {
+  border-color: #a67c5b;
+}
+
+.user-order-select:focus {
+  border-color: #a67c5b;
+  box-shadow: 0 0 0 3px rgba(166, 124, 91, 0.15);
+}
+
+.user-order-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* =================================
+   จัดปุ่มในตาราง
+================================= */
+
+.tech-action-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* =================================
+   จัดปุ่มใน Mobile Card
+================================= */
+
+.tech-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-card-actions button,
+.tech-card-actions select {
+  flex: 1 1 110px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 480px) {
+  .tech-card-actions {
+    flex-direction: column;
+  }
+
+  .tech-card-actions button,
+  .tech-card-actions select {
+    width: 100%;
+    flex: none;
+  }
 }

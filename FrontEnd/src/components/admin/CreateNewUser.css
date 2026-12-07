@@ -1,27 +1,30 @@
 
-.newprofile-container {
-  min-height: 80vh;
+/* .newprofile-container {
+  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 35px 20px;
   background-color: #f8f5f0;
   font-family: "Kanit", sans-serif;
-}
+  overflow-y: scroll;
+} */
 
 .profile-overlay {
- position: fixed;
+  position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  height: 100vh;
 }
 
 .newprofile-card {
   width: 100%;
   max-width: 650px;
+  height: 98vh;
   background: #fff;
   padding: 35px;
   border-radius: 18px;
@@ -30,7 +33,7 @@
 
 .newprofile-header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 15px;
 }
 
 .newprofile-icon {
@@ -60,7 +63,7 @@
 .newprofile-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 10px;
 }
 
 .newprofile-group {
@@ -123,7 +126,7 @@
 .newprofile-submit {
   width: 100%;
   height: 48px;
-  margin-top: 28px;
+  /* margin-top: 8px; */
   border: none;
   border-radius: 9px;
   background: #a67c5b;
@@ -179,4 +182,58 @@
   .newprofile-group.full-width {
     grid-column: span 1;
   }
+}
+
+
+.img_Preview{
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+}
+
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  border: 1px solid #c9ac8d;
+  border-radius: 9px;
+  background: #fff;
+  color: #795a3d;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.upload-btn:hover {
+  background: #e3c9a8;
+  color: #493523;
+}
+
+.xx{
+  display: flex;
+    display: flex;
+  justify-content: end;
+}
+
+.xx:hover{
+
+}
+
+.XXX{
+    border: 1px solid #c9ac8d;
+    border-radius: 50%;
+    padding: 1px;
+    size: 30px;
+    background-color: #d6d4d2ad;
+    transition: all 0.2s;
+  }
+
+.XXX:hover{
+  color: #c0392b;
+  cursor: pointer;
+  transform: scale(1.2);
 }

@@ -207,7 +207,7 @@ export default function AddUser({ onClose, onUserAdded }) {
             className="adduser-input"
           >
             <option value="USER">ผู้ใช้งานทั่วไป</option>
-            <option value="TECHNICIAN">ช่างเทคนิค</option>
+            <option value="ADMIN">ผู้ดูแลระบบ</option>
           </select>
         </div>
 

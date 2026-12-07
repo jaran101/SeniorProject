@@ -152,7 +152,7 @@ export default function Profile() {
           <p className="Profile_Name">
             {profile?.First_Name} {profile?.Last_Name}
           </p>
-          <p>โทร: {profile?.Phone}</p>
+          <p className="tell">โทร: {profile?.Phone}</p>
         </div>
       </div>
 

@@ -1,17 +1,283 @@
 
+/* =========================
+   Main Container
+========================= */
 
-.Report_Container{
-    width: 100%;
-    height: 100%;
-    overflow-x: auto;
-    padding: 1px;
-    line-height: 1.5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-sizing: border-box;
-    margin-bottom: 20px;
-  }
+.Report_Container {
+  width: 100%;
+  min-height: 100%;
+  padding: 15px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.Report_Container h2 {
+  color: #8b6347;
+  text-align: center;
+  font-size: 24px;
+  margin: 10px 0;
+}
+
+.report-empty {
+  color: #888;
+  text-align: center;
+  padding: 25px 10px;
+}
+
+/* =========================
+   Filter
+========================= */
+
+.report-filter {
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  min-height: 42px;
+  background: #ffffff;
+  color: #76583f;
+  border: 1px solid #e5d5c5;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-button:hover {
+  background: #f8f0e7;
+  border-color: #b68b65;
+}
+
+.filter-button.active {
+  background: #a67c5b;
+  color: #ffffff;
+  border-color: #a67c5b;
+  box-shadow: 0 3px 8px rgba(166, 124, 91, 0.2);
+}
+
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  background: #f1e6da;
+  color: #76583f;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-button.active .filter-count {
+  background: #ffffff;
+  color: #a67c5b;
+}
+
+/* =========================
+   Desktop Table
+========================= */
+
+.Report_Table_Wrapper {
+  width: 95%;
+  overflow-x: auto;
+  margin-top: 15px;
+  border-radius: 8px;
+}
+
+.Report_Table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.Report_Table th,
+.Report_Table td {
+  padding: 12px 10px;
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.Report_Table th {
+  background: #f3d1b6;
+  color: #604832;
+  font-weight: 600;
+}
+
+.Report_Table tbody tr:hover {
+  background: #fdf8f2;
+}
+
+/* =========================
+   Status
+========================= */
+
+.Report_Status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.Report_Status.PENDING {
+  background: #fff0d5;
+  color: #a66b13;
+}
+
+.Report_Status.IN_PROGRESS {
+  background: #e0efff;
+  color: #28669f;
+}
+
+.Report_Status.RESOLVED {
+  background: #dcefe0;
+  color: #347548;
+}
+
+/* =========================
+   Action Buttons
+========================= */
+
+.Report_Table button,
+.Report_Card_Action button {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-process {
+  background: #e3a23b;
+  color: #ffffff;
+}
+
+.btn-process:hover {
+  background: #c88825;
+}
+
+.btn-complete {
+  background: #3b82c4;
+  color: #ffffff;
+}
+
+.btn-complete:hover {
+  background: #28669f;
+}
+
+.btn-resolved {
+  background: #dcefe0;
+  color: #347548;
+  border: 1px solid #b7d9bf !important;
+  cursor: not-allowed !important;
+}
+
+.Report_Table button:disabled,
+.Report_Card_Action button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+/* =========================
+   Mobile Cards
+========================= */
+
+.Report_Mobile_List {
+  display: none;
+}
+
+.Report_Mobile_Card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #eadfd3;
+  border-radius: 12px;
+  padding: 15px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.Report_Card_Header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee3d8;
+}
+
+.Report_Card_Number {
+  color: #8b6347;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.Report_Card_Content {
+  padding: 12px 0;
+  color: #555555;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.Report_Card_Row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 12px;
+}
+
+.Report_Card_Row strong,
+.Report_Description strong {
+  color: #76583f;
+}
+
+.Report_Description p {
+  margin: 6px 0 0;
+  padding: 10px;
+  background: #faf6f1;
+  border-radius: 7px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.Report_Card_Action {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10px;
+}
+
+.Report_Card_Action button {
+  width: 100%;
+  min-height: 40px;
+}
+
+/* =========================
+   Modal
+========================= */
 
 .modal-overlay {
   position: fixed;
@@ -21,24 +287,72 @@
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  padding: 15px;
+  box-sizing: border-box;
 }
 
 .modal-box-Report {
   position: relative;
   display: flex;
   flex-direction: column;
-  width: fit-content;
+  width: 100%;
   max-width: 500px;
-  background: white;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
   padding: 25px;
+  box-sizing: border-box;
   border-radius: 12px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header-Report {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.modal-header-Report h3 {
+  color: #8b6347;
+  margin: 0 30px 5px 0;
+  font-size: 20px;
+}
+
+.modal-header-Report p {
+  color: #888888;
+  font-size: 14px;
+  margin: 0;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  background: transparent;
+  color: #76583f;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.close-modal:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .Body {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 10px;
+}
+
+.Body label {
+  color: #604832;
+  font-weight: 500;
 }
 
 .Body textarea {
@@ -50,217 +364,167 @@
   resize: vertical;
   box-sizing: border-box;
   font-family: inherit;
+  font-size: 14px;
 }
 
-.close-modal {
-  position: absolute;
-  top: 10px;
-  right: 12px;
+.Body textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(166, 124, 91, 0.12);
+}
+
+.reply-hint {
+  font-size: 12px;
+  color: #999999;
+}
+
+/* =========================
+   Modal Buttons
+========================= */
+
+.Report_Modal_Actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-submit-report,
+.btn-cance-Report {
+  min-height: 38px;
+  padding: 7px 14px;
   border: none;
-  background: transparent;
-  font-size: 24px;
-  cursor: pointer;
-}
-
-.Body button {
-  padding: 10px;
-  background: #a67c5b;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.Body button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.Report_Table{
-    width: 90%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    border-radius: 8px;
-    padding: 10px;
-    background-color: #ffffff;
-}
-
-
-
-
-/* ปุ่มดำเนินการ - PENDING */
-.Report_Table button.btn-process {
-  background: #e3a23b;
-  color: #fff;
-  border: none;
-  padding: 8px 16px;
   border-radius: 6px;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   transition: 0.2s;
 }
-
-.Report_Table button.btn-process:hover {
-  background: #c88825;
-  transform: translateY(-2px);
-}
-
-/* ปุ่มเสร็จสิ้น - IN_PROGRESS */
-.Report_Table button.btn-complete {
-  background: #3b82c4;
-  color: #fff;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.Report_Table button.btn-complete:hover {
-  background: #28669f;
-  transform: translateY(-2px);
-}
-
-/* ปุ่มแก้ไขเรียบร้อย - RESOLVED */
-.Report_Table button.btn-resolved {
-  background: #dcefe0;
-  color: #347548;
-  border: 1px solid #b7d9bf;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: not-allowed;
-  opacity: 0.9;
-}
-
-/* ปุ่มกำลังโหลด */
-.Report_Table button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-  transform: none;
-}
-
 
 .btn-submit-report {
   background: #a67c5b;
-  color: #fff;
-  border: none;
-  margin-left: 10px;
-  padding: 4px 14px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: 0.2s;
+  color: #ffffff;
 }
+
 .btn-submit-report:hover {
   background: #8c5e3f;
 }
 
+.btn-submit-report:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
-.btn-cance-Report{
+.btn-cance-Report {
   background: #e3a23b;
-  color: #fff;
-  border: none;
-  margin-left: 10px;
-  padding: 4px 14px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: 0.2s;
+  color: #ffffff;
 }
 
 .btn-cance-Report:hover {
   background: #c88825;
 }
 
-
-
-/* กล่องรวมปุ่ม Filter */
-.report-filter {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 20px 0;
+.btn-cance-Report:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-/* ปุ่ม Filter */
-.filter-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+/* =========================
+   Tablet
+========================= */
 
-  padding: 10px 16px;
-  min-height: 42px;
+@media (max-width: 900px) {
+  .Report_Table_Wrapper {
+    width: 100%;
+  }
 
-  background: #ffffff;
-  color: #76583f;
-
-  border: 1px solid #e5d5c5;
-  border-radius: 10px;
-
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
-
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-/* Hover */
-.filter-button:hover {
-  background: #f8f0e7;
-  border-color: #b68b65;
-  transform: translateY(-2px);
-}
-
-/* ปุ่มที่กำลังเลือก */
-.filter-button.active {
-  background: #a67c5b;
-  color: #ffffff;
-  border-color: #a67c5b;
-  box-shadow: 0 3px 8px rgba(166, 124, 91, 0.2);
-}
-
-/* จำนวนรายงาน */
-.filter-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-
-  background: #f1e6da;
-  color: #76583f;
-
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.filter-button.active .filter-count {
-  background: #ffffff;
-  color: #a67c5b;
-}
-
-/* Responsive */
-@media (max-width: 600px) {
   .report-filter {
+    width: 100%;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 600px) {
+  .Report_Container {
+    padding: 10px;
+  }
+
+  .Report_Container h2 {
+    font-size: 19px;
+  }
+
+  .report-filter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+    width: 100%;
+    margin: 15px 0;
   }
 
   .filter-button {
-    padding: 9px 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 9px 5px;
+    gap: 5px;
     font-size: 12px;
   }
+
+  .Report_Table_Wrapper {
+    display: none;
+  }
+
+  .Report_Mobile_List {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .Report_Mobile_Card {
+    padding: 12px;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-box-Report {
+    padding: 20px 16px;
+    max-height: 85vh;
+  }
+
+  .modal-header-Report h3 {
+    font-size: 18px;
+  }
+
+  .Report_Modal_Actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-submit-report,
+  .btn-cance-Report {
+    flex: 1;
+    margin: 0;
+  }
 }
-  
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 350px) {
+  .filter-button {
+    font-size: 11px;
+    gap: 3px;
+  }
+
+  .Report_Card_Header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

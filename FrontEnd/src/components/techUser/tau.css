@@ -290,3 +290,266 @@
   font-size: 28px;
   cursor: pointer;
 }
+
+
+/* =================================
+   TAU RESPONSIVE IMPROVEMENTS
+================================= */
+
+/* ป้องกัน Layout ล้นหน้าจอ */
+.tau-wrap,
+.tau-content,
+.tau-card,
+.tau-panel,
+.tau-calendar {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* =================================
+   DESKTOP
+================================= */
+
+@media (min-width: 1201px) {
+
+  .tau-wrap {
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px;
+  }
+
+}
+
+/* =================================
+   LAPTOP / TABLET
+================================= */
+
+@media (max-width: 1200px) {
+
+  .tau-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .tau-calendar {
+    position: static;
+    width: 100%;
+  }
+
+  .tau-content {
+    width: 100%;
+  }
+
+  .tau-panel {
+    max-height: none;
+    overflow: visible;
+  }
+
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 768px) {
+
+  .tau-wrap {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .tau-calendar {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .tau-card {
+    border-radius: 14px;
+  }
+
+  .tau-tab {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .tau-panel {
+    padding: 14px;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .tau-content {
+    gap: 14px;
+  }
+
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+
+  .tau-wrap {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 10px;
+    gap: 12px;
+  }
+
+  /* Calendar */
+
+  .tau-calendar {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+
+    position: static;
+  }
+
+  /* Content */
+
+  .tau-content {
+    width: 100%;
+    gap: 12px;
+  }
+
+  /* Main Card */
+
+  .tau-card {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  /* Tabs */
+
+  .tau-tab-row {
+    display: flex;
+    width: 100%;
+  }
+
+  .tau-tab {
+    flex: 1;
+    padding: 11px 8px;
+    font-size: 14px;
+  }
+
+  .tau-tab.active::after {
+    left: 15%;
+    width: 70%;
+  }
+
+  /* Panel */
+
+  .tau-panel {
+    width: 100%;
+    padding: 10px;
+
+    max-height: none;
+    overflow: visible;
+  }
+
+  /* QR Modal */
+
+  .qr-modal {
+    width: calc(100% - 24px);
+    max-width: 420px;
+    max-height: 85vh;
+
+    padding: 20px 14px;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+  }
+
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
+
+  .tau-wrap {
+    padding: 8px;
+    gap: 10px;
+  }
+
+  .tau-calendar {
+    padding: 8px;
+  }
+
+  .tau-panel {
+    padding: 8px;
+  }
+
+  .tau-tab {
+    font-size: 13px;
+    padding: 10px 6px;
+  }
+
+  .qr-modal {
+    width: calc(100% - 16px);
+    padding: 18px 10px;
+  }
+
+}
+
+/* =================================
+   PREVENT HORIZONTAL OVERFLOW
+================================= */
+
+.tau-wrap {
+  overflow-x: clip;
+}
+
+.tau-panel > * {
+  max-width: 100%;
+}
+/* จัดปฏิทินและรายการคำสั่งซื้อให้อยู่ข้างกัน */
+.tau-wrap {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: 24px;
+
+  width: 100%;
+  align-items: start;
+  box-sizing: border-box;
+}
+
+/* ปฏิทิน */
+.tau-calendar {
+  width: 100%;
+  min-width: 0;
+  position: sticky;
+  top: 20px;
+}
+
+/* พื้นที่รายการคำสั่งซื้อ */
+.tau-content {
+  width: 100%;
+  min-width: 0;
+}
+
+/* กล่องตาราง */
+.tau-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Tablet และ Mobile ให้เรียงลงมา */
+@media (max-width: 900px) {
+  .tau-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tau-calendar {
+    position: static;
+  }
+}

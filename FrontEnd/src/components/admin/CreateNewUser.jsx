@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { api } from "../../api.js";
 import {
   UserRoundPlus,
@@ -8,6 +8,7 @@ import {
   Users,
   Save,
   ArrowLeft,
+  X
 } from "lucide-react";
 import "./CreateNewUser.css";
 
@@ -27,7 +28,8 @@ export default function Newprofile({ id, onClose, fetchData }) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-
+  const [avatar, setAvatar] = useState(null);
+  const [preview, setPreview] = useState("");
   // รับค่าจาก Input
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -37,6 +39,20 @@ export default function Newprofile({ id, onClose, fetchData }) {
       [name]: value,
     }));
   };
+
+  useEffect(() => {
+    if (avatar instanceof File) {
+      const imageUrl = URL.createObjectURL(avatar);
+
+      setPreview(imageUrl);
+
+      return () => {
+        URL.revokeObjectURL(imageUrl);
+      };
+    }
+
+    setPreview("");
+  }, [avatar]);
 
   // ส่งข้อมูลไป Backend
   const handleSubmit = async (e) => {
@@ -68,7 +84,7 @@ export default function Newprofile({ id, onClose, fetchData }) {
         },
       );
 
-    //   console.log("Create Profile:", response.data.result);
+      //   console.log("Create Profile:", response.data.result);
 
       setMessage("เพิ่มโปรไฟล์สำเร็จ!");
 
@@ -115,11 +131,26 @@ export default function Newprofile({ id, onClose, fetchData }) {
           <div className="newprofile-card">
             {/* Header */}
             <div className="newprofile-header">
+                <div className="xx">
+                  <X className="XXX" onClick={() => onClose()}/>
+                </div>
               <div className="newprofile-icon">
-                <UserRoundPlus size={30} />
+              
+                {preview ? (
+                  <img
+                    className="img_Preview"
+                    src={preview}
+                    alt="Profile Preview"
+                  />
+                ) : (
+                  <UserRoundPlus size={30} />
+                )}
               </div>
 
               <h2>เพิ่มโปรไฟล์</h2>
+              <label htmlFor="input_Img" className="upload-btn">
+                เลือกรูป
+              </label>
               <p>กรุณากรอกข้อมูลส่วนตัวของคุณให้ครบถ้วน</p>
             </div>
 
@@ -208,12 +239,21 @@ export default function Newprofile({ id, onClose, fetchData }) {
                     />
                   </div>
                 </div>
+                <div>
+                  <input
+                    hidden
+                    id="input_Img"
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      setAvatar(e.target.files?.[0] || null);
+                    }}
+                  />
+                </div>
               </div>
-
               {message && <p className="newprofile-success">{message}</p>}
 
               {error && <p className="newprofile-error">{error}</p>}
-
               <button
                 type="submit"
                 className="newprofile-submit"
