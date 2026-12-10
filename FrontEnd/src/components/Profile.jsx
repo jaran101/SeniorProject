@@ -20,6 +20,7 @@ export default function Profile() {
   const [loading, setLoading] = useState(true);
   const [pendingPage, setPendingPage] = useState(null);
   const [addresses, setAddresses] = useState([]);
+    const AdminToken = JSON.parse(localStorage.getItem("user"))?.payload?.role;
 
   const navigate = useNavigate();
 
@@ -178,13 +179,13 @@ export default function Profile() {
         >
           กำหนดการ
         </button>
-
-        <button
+          {AdminToken ==="ADMIN" &&(<button
           className="profile-button"
           onClick={() => navigate("/admin")}
         >
           Admin
-        </button>
+        </button>)}
+        
       </div>
 
       {/* แสดง Component ตามเมนู */}

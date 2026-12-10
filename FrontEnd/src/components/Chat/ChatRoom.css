@@ -1,107 +1,92 @@
-.message {
-  display: flex;
-  margin-bottom: 10px;
-}
-.mine {
-  justify-content: flex-end;
-}
-.theirs {
-  justify-content: flex-start;
-}
 
-
+/* ================================
+   CHAT ROOM
+================================ */
 
 .chat-room {
-display: flex;
-flex-direction: column;
-width: 100%;
-flex: 1;
-min-width: 0;
-min-height: 0;
+  display: flex;
+  flex-direction: column;
+  
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
+
+/* ================================
+   HEADER
+================================ */
 
 .chat-header {
-display: flex;
-align-items: center;
-padding: 2px;
-background-color: #d4b39f;
-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+
+  min-height: 55px;
+  padding: 8px 16px;
+
+  background-color: #d4b39f;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  flex-shrink: 0;
 }
 
-.chat-input {
-    display: flex;
-    align-items: center;
-    padding: 16px;
-    background-color: #d4b39f;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    overflow: auto;
-  }
+.HeaderName {
+  font-family: system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 
-
+/* ================================
+   MESSAGE AREA
+================================ */
 
 .chat-messages {
-display: flex;
-flex-direction: column;
-flex: 1;
-padding: 16px;
-overflow-y: auto;
-  /* ซ่อน scrollbar แต่ยัง scroll ได้ */
-  scrollbar-width: none;       /* Firefox */
-  -ms-overflow-style: none;    /* IE, Edge เก่า */
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
 }
 
 
+.chat-header,
+.chat-input {
+  flex-shrink: 0;
+}
 
 .chat-messages::-webkit-scrollbar {
-  display: none;                /* Chrome, Safari, Edge (Chromium) */
+  display: none;
 }
 
-.chat-offer-modal {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background-color: #ffffffce;
-  padding: 20px;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
+/* ================================
+   MESSAGE
+================================ */
+
+.message {
+  display: flex;
+  width: 100%;
+  margin-bottom: 10px;
+  min-width: 0;
 }
 
-.MessageImage{
-  border-radius: 8px;
+.message.mine {
+  justify-content: flex-end;
 }
 
-.BubbleMessage {
-  background-color: #d4b39f;
-  padding: 10px;
-  border-radius: 8px;
-  width: auto;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+.message.theirs {
+  justify-content: flex-start;
 }
-
-.BubbleMessage.mine {
-  background-color: #d4b39f;
-  color: rgb(0, 0, 0);
-  align-self: flex-end;
-}
-.BubbleMessage.theirs {
-  background-color: #f1f0f0;
-  color: black;
-  align-self: flex-start;
-}
-
-
-.message-time {
-  font-size: 0.8em;
-  color: #888;
-  margin-top: 4px;  
-}
-
 
 .message-bubble-wrapper {
   display: flex;
   flex-direction: column;
+  max-width: min(75%, 500px);
+  min-width: 0;
 }
 
 .message.mine .message-bubble-wrapper {
@@ -112,65 +97,350 @@ overflow-y: auto;
   align-items: flex-start;
 }
 
+/* ================================
+   TEXT MESSAGE
+================================ */
 
+.BubbleMessage {
+  background-color: #d4b39f;
+  color: #000;
+  padding: 10px 14px;
+  border-radius: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 
-.PRICE_ACCEPT{
+.BubbleMessage.mine {
+  background-color: #d4b39f;
+}
+
+.BubbleMessage.theirs {
+  background-color: #f1f0f0;
+}
+
+/* ================================
+   IMAGE MESSAGE
+================================ */
+
+.MessageImage {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* ================================
+   MESSAGE TIME
+================================ */
+
+.message-time {
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* ================================
+   PRICE ACCEPT
+================================ */
+
+.PRICE_ACCEPT {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   background-color: #f1f0f0;
-  padding: 10px;
-  border-radius: 8px;
-  width: auto;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+  padding: 12px;
+  border-radius: 10px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   color: green;
   font-family: "Poppins", sans-serif;
-  box-shadow: 0 0 10px rgba(3, 3, 3, 0.26);
+  box-shadow: 0 0 10px rgba(3, 3, 3, 0.15);
 }
 
-.PRICE_REJECT{
+/* ================================
+   PRICE REJECT
+================================ */
+
+.PRICE_REJECT {
   display: flex;
   flex-direction: column;
   align-items: center;
   background-color: #f1f0f0;
-  padding: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* ================================
+   CHAT INPUT
+================================ */
+
+.chat-input {
+  display: flex;
+  flex-direction: column;
+
+  padding: 12px 16px;
+  background-color: #d4b39f;
+
+  flex-shrink: 0;
+}
+
+.chat-input-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.chat-file-input {
+  width: 180px;
+  min-width: 0;
+}
+
+.chat-text-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #c3a18d;
   border-radius: 8px;
-  width: auto;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+  outline: none;
+  font-size: 14px;
 }
 
-.chat-Boq-modal{
+.chat-text-input:focus {
+  border-color: #8b6347;
+}
+
+.chat-input-controls button,
+.chat-image-preview button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.chat-send-button {
+  background-color: #8b6347;
+  color: white;
+}
+
+.chat-offer-button {
+  background-color: #e37f22;
+  color: white;
+}
+
+.chat-boq-button {
+  background-color: #6d8b65;
+  color: white;
+}
+
+.chat-input-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ================================
+   IMAGE PREVIEW
+================================ */
+
+.chat-image-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chat-image-preview img {
+  width: 120px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.chat-image-preview button {
+  background-color: #b64c4c;
+  color: white;
+}
+
+/* ================================
+   OFFER MODAL
+================================ */
+
+.chat-offer-modal {
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background-color: #ffffffce;
+  background-color: #ffffff;
   padding: 20px;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
   z-index: 1000;
-  height: 80%;
-  min-width: 500px;
+  width: min(90%, 500px);
+  max-height: 90vh;
   overflow-y: auto;
+  box-sizing: border-box;
 }
 
-.chat-View-Boq-modal{
+/* ================================
+   BOQ MODAL
+================================ */
+
+.chat-Boq-modal,
+.chat-View-Boq-modal {
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background-color: #ffffffce;
+  background-color: #fff;
   padding: 20px;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
   z-index: 1000;
+
+  width: min(90%, 700px);
+  min-width: 0;
   height: 80%;
-  width: 500px;
+  max-height: 90vh;
   overflow-y: auto;
+  box-sizing: border-box;
 }
-.HeaderName{
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  font-size: 18px;
-  font-weight: 500;
-  margin-left: 16px;
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 900px) {
+  .message-bubble-wrapper {
+    max-width: 85%;
+  }
+
+  .chat-file-input {
+    width: 150px;
+  }
+
+  .chat-input-controls {
+    gap: 6px;
+  }
+
+  .chat-input-controls button {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+  .chat-header {
+    min-height: 48px;
+    padding: 8px 12px;
+  }
+
+  .HeaderName {
+    font-size: 16px;
+  }
+
+  .chat-messages {
+    padding: 12px 8px;
+  }
+
+  .message-bubble-wrapper {
+    max-width: 88%;
+  }
+
+  .BubbleMessage {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+
+  .MessageImage {
+    max-width: 100%;
+    max-height: 220px;
+  }
+
+  .chat-input {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .chat-input-controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .chat-file-input {
+    grid-column: 1 / -1;
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .chat-text-input {
+    width: 100%;
+    height: 40px;
+    box-sizing: border-box;
+  }
+
+  .chat-input-controls button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .chat-offer-button,
+  .chat-boq-button {
+    grid-column: auto;
+  }
+
+  .chat-Boq-modal,
+  .chat-View-Boq-modal {
+    width: 94%;
+    height: 85%;
+    max-height: 90vh;
+    padding: 12px;
+  }
+
+  .chat-offer-modal {
+    width: 94%;
+    padding: 14px;
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .chat-input-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .chat-text-input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .chat-send-button {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .chat-offer-button,
+  .chat-boq-button {
+    grid-row: 3;
+  }
 }

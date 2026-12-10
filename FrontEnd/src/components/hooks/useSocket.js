@@ -13,7 +13,6 @@ export default function useSocket() {
 
 
     socket.on("connect", () => {
-      console.log("Socket connected : ", socket.id);
     });
 
     return () => socket.disconnect();

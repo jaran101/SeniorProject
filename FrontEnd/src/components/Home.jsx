@@ -1,6 +1,7 @@
 
 import { useState, useRef } from "react";
 import Show from "./service/Show";
+import "./Home.css";
 
 export default function Home() {
   const [text, setText] = useState("");
@@ -21,11 +22,18 @@ export default function Home() {
     "อื่นๆ",
   ];
 
+  // เลือกประเภทงาน
   const handleSelect = (item) => {
     setSelectedItem(item);
     setSearchText(null);
+    setText("");
+
+    if (item === "งานทั้งหมด") {
+      setSelectedItem(null);
+    }
   };
 
+  // ค้นหาบริการ
   const handleSearch = () => {
     setSelectedItem(null);
     setSearchText(text.trim());
@@ -38,21 +46,35 @@ export default function Home() {
     }, 100);
   };
 
+  // ล้างตัวกรอง
+  const handleClear = () => {
+    setSelectedItem(null);
+    setSearchText(null);
+    setText("");
+  };
+
   return (
     <>
       <div className="HomeHeader">
         <section className="hero">
-         <div className="Name_Banner">
-          <img
-            src="/images/FixChang.png"
-            alt="Fix Chang"
-            className="Image_Header"
-          />
+          {/* โลโก้และชื่อเว็บไซต์ */}
+          <div className="Name_Banner">
+            <img
+              src="/images/FixChang.png"
+              alt="Fix Chang"
+              className="Image_Header"
+            />
+
             <span className="Fix">Fix</span>
             <span className="Chang">Chang</span>
-            </div>
+          </div>
+
+          {/* ข้อความและช่องค้นหา */}
           <div className="hero-text">
-            <h1 className="typewriter">หาช่างง่าย ๆ จบทุกงานซ่อม ใกล้บ้านคุณ</h1>
+            <h1 className="typewriter">
+              หาช่างง่าย ๆ จบทุกงานซ่อม ใกล้บ้านคุณ
+            </h1>
+
             <p>ค้นหาช่างมืออาชีพ พร้อมให้บริการคุณ</p>
 
             <div className="hero-search">
@@ -68,19 +90,31 @@ export default function Home() {
                   }
                 }}
               />
+
+              <button
+                type="button"
+                onClick={handleSearch}
+              >
+                ค้นหา
+              </button>
             </div>
           </div>
         </section>
       </div>
 
+      {/* ส่วนแสดงประเภทงาน */}
       <div ref={showRef} className="service-section">
         <p className="f1">เลือกประเภท</p>
 
         <div className="job-scroll">
           {categories.map((item) => (
             <button
+              type="button"
               className={`button2 ${
-                selectedItem === item ? "active" : ""
+                (item === "งานทั้งหมด" && !selectedItem && !searchText) ||
+                selectedItem === item
+                  ? "active"
+                  : ""
               }`}
               key={item}
               onClick={() => handleSelect(item)}
@@ -90,16 +124,15 @@ export default function Home() {
           ))}
         </div>
 
+        {/* ผลลัพธ์การค้นหา */}
         <section className="show">
           <div className="show-content">
             {(selectedItem || searchText) && (
               <button
+                type="button"
                 className="buttonRed"
-                onClick={() => {
-                  setSelectedItem(null);
-                  setSearchText(null);
-                  setText("");
-                }}
+                onClick={handleClear}
+                aria-label="ล้างตัวกรอง"
               >
                 X
               </button>

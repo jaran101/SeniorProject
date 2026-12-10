@@ -1,47 +1,76 @@
-.message-preview {
-  font-size: 14px;
-  color: #666;
-  max-width: 100px;           
-  white-space: nowrap;         
-  overflow: hidden;             
-  text-overflow: ellipsis;      
+.room-list {
+  width: 250px;
+  height: 100%;
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  border-right: 1px solid #311c1c;
+
+  /* เปิดใช้งานการเลื่อน */
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  /* ป้องกันการเลื่อนทะลุไปยังหน้าหลัก */
+  overscroll-behavior: contain;
+
+  box-sizing: border-box;
 }
 
-/* .room-item{
-    cursor: pointer;
-    background-color: #e0cece98;
-    padding-left: 10px;
-    display: flex;
-    align-items: center;
-} */
-.room-item:hover {
-  background-color: #b3b3b3;
+/* เมื่อปิดการใช้งาน */
+.room-list.disabled {
+  opacity: 0.5;
+  pointer-events: none;
 }
 
-
-.Room-Chat{
+/* รายการห้องแชท */
+.Room-Chat {
   margin: 5px;
-  border-radius: 8px;
   margin-top: 10px;
+  padding: 10px;
+
+  border-radius: 8px;
+
   display: flex;
   align-items: center;
-  padding: 10px;
+
+  flex-shrink: 0;
+  cursor: pointer;
 }
 
-.Room-Chat:hover{
+.Room-Chat:hover {
   background-color: #e0e0e0c2;
 }
 
-.Room-Chat-Avatar{
+/* รูปโปรไฟล์ */
+.Room-Chat-Avatar {
   width: 50px;
   height: 50px;
   border-radius: 50%;
   margin-right: 5px;
+
   border: 1px solid rgb(158, 149, 149);
   background-color: rgba(255, 255, 255, 0.774);
+
+  flex-shrink: 0;
 }
 
-.Room-Chat-Info{
+/* ข้อมูลห้องแชท */
+.Room-Chat-Info {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+/* ข้อความตัวอย่าง */
+.message-preview {
+  font-size: 14px;
+  color: #666;
+
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

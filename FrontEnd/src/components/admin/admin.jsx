@@ -18,7 +18,6 @@ export default function Admin() {
   const [ProfileData, setProfileData] = useState({});
   const Id = JSON.parse(localStorage.getItem("user"))?.payload?.id;
   const token = localStorage.getItem("token");
-
   const changePage = (newPage) => {
     if (newPage === page || pendingPage) return;
 
@@ -78,6 +77,8 @@ export default function Admin() {
       fetchData();
     }
   }, [Id]);
+
+  
 
   return (
     <div className="AdminPage">

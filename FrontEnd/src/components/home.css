@@ -1,191 +1,60 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap');
 
+/* =========================
+   Global
+========================= */
 
+.HomeHeader {
+  width: 100%;
+  font-family: "Kanit", sans-serif;
+  box-sizing: border-box;
+}
+
+.service-section {
+  width: 100%;
+  scroll-margin-top: 20px;
+  box-sizing: border-box;
+  padding-bottom: 20px;
+}
 
 .f1 {
-  font-family: 'Kanit', sans-serif;
+  font-family: "Kanit", sans-serif;
   font-size: 38px;
   text-align: center;
   font-weight: 400;
+  color: #8b6347;
+  margin: 25px 0 15px;
 }
 
 .f2 {
-  font-family: 'Kanit', sans-serif;
+  font-family: "Kanit", sans-serif;
   font-size: 22px;
   font-weight: 100;
   text-align: center;
-  line-height: 1.4; 
+  line-height: 1.4;
 }
 
-.f3{
-  font-family: 'Kanit', sans-serif;
+.f3 {
+  font-family: "Kanit", sans-serif;
   font-size: 14px;
   font-weight: 300;
   text-align: center;
   line-height: 1.4;
 }
 
-
-/* ══════════════════════════════════════
-   Divider
-══════════════════════════════════════ */
-
 .line {
   display: block;
-  margin: 12px auto; /* จัดกึ่งกลางอัตโนมัติ */
+  margin: 12px auto;
   border: none;
-  border-top: 2px #C8A27C !important;
-  width: 90%!important;
+  border-top: 2px solid #c8a27c !important;
+  width: 90% !important;
   height: 0;
 }
 
-
-/* ══════════════════════════════════════
-   Search input
-══════════════════════════════════════ */
-
-
-
-
-/* ══════════════════════════════════════
-   Job scroll (แถวปุ่มแนวนอน)
-══════════════════════════════════════ */
-
-.job-scroll {
-  display: flex;
-  align-items: center;        /* จัดปุ่มให้อยู่กึ่งกลางแนวตั้ง */
-
-  overflow-x: auto;
-  overflow-y: hidden;
-
-  gap: 10px;
-  padding: 12px 4px;
-  margin: 0 40px;
-  min-height: 100px;           /* ความสูงขั้นต่ำของกล่อง */
-
-  border-radius: 16px;
-  scroll-behavior: smooth;
-
-  background: #ffffffc9;
-
-  box-sizing: border-box;
-  width: auto;
-}
-
-/* Scrollbar */
-.job-scroll::-webkit-scrollbar {
-  height: 6px;
-}
-
-.job-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.job-scroll::-webkit-scrollbar-thumb {
-  background: #d4b896;
-  border-radius: 10px;
-}
-
-.job-scroll::-webkit-scrollbar-thumb:hover {
-  background: #b38b5b;
-}
-
-
-/* ══════════════════════════════════════
-   ปุ่มประเภทงาน
-══════════════════════════════════════ */
-
-.button2 {
-  background-color: #e37f22;
-  border: none;
-  border-radius: 10px;
-  height: 40px;
-  width: 160px;       /* ความกว้างคงที่ */
-  flex: 0 0 auto;     /* ไม่ให้ยืดหรือหด */
-  font-family: 'Kanit', sans-serif;
-  color: white;
-  font-weight: 300;
-  font-size: 15px;
-  padding: 5px 10px;
-  cursor: pointer;
-  transition: background 0.3s, transform 0.2s;
-
-  /* ตัดข้อความยาวด้วย ... */
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.button2:hover {
-  background-color: #b07847;
-  transform: scale(1.08); 
-}
-
-/* ปุ่มที่ถูกเลือกอยู่ */
-.button2.active {
-  background-color: #7a4f1e;
-  box-shadow: 0 0 0 3px rgba(227, 127, 34, 0.4);
-}
-
-
-/* ══════════════════════════════════════
-   ปุ่มปิด (X)
-══════════════════════════════════════ */
-
-.buttonRed {
-  background-color: transparent;
-  border: none;
-  border-radius: 6px;
-  font-family: 'Kanit', sans-serif;
-  color: #555;
-  font-size: 16px;
-  font-weight: 400;
-  padding: 4px 10px;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, transform 0.2s;
-}
-
-.buttonRed:hover {
-  background-color: #f70d0d;
-  color: white;
-  transform: scale(1.1);
-}
-
-
-/* ══════════════════════════════════════
-   Job grid 
-══════════════════════════════════════ */
-
-.job {
-  background-color: #eee8e0;
-  width: 90%;
-  height: auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;        
-  margin: 0 auto;
-  padding: 24px;
-  border-radius: 16px;
-}
-
-.show {
-  width: 95%;
-  margin: 1.5rem auto;
-  position: relative;
-}
-
-/* ปุ่ม X จัดไว้มุมขวาบนของ show card */
-.show .buttonRed {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-}
-
-.HomeHeader {
-  width: 100%;
-}
+/* =========================
+   Hero Banner
+========================= */
 
 .hero {
   width: 100%;
@@ -206,13 +75,53 @@
   box-sizing: border-box;
 }
 
-/* ชั้นสีดำโปร่งใสบนภาพ */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.4);
 }
+
+/* =========================
+   Logo and Name
+========================= */
+
+.Name_Banner {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: auto;
+  font-size: 72px;
+  font-weight: 500;
+  font-family: "Kanit", sans-serif;
+}
+
+.Image_Header {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 15px;
+}
+
+.Fix {
+  color: #ffffff;
+}
+
+.Chang {
+  color: #fc8422;
+}
+
+/* =========================
+   Hero Text
+========================= */
 
 .hero-text {
   position: relative;
@@ -229,14 +138,51 @@
 .hero-text h1 {
   font-size: 38px;
   font-weight: 500;
-  margin-bottom: 10px;
+  line-height: 1.4;
+  margin: 0 0 10px;
 }
 
 .hero-text p {
   font-size: 20px;
   font-weight: 300;
-  margin-bottom: 25px;
+  margin: 0 0 25px;
 }
+
+/* =========================
+   Typewriter
+========================= */
+
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #ffffff;
+  width: 0;
+
+  animation:
+    typing 3s steps(30) forwards,
+    blink 0.7s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* =========================
+   Search
+========================= */
 
 .hero-search {
   display: flex;
@@ -287,24 +233,128 @@
   font-size: 16px;
   cursor: pointer;
   transition: 0.3s;
+  white-space: nowrap;
 }
 
 .hero-search button:hover {
   background-color: #b07847;
 }
 
-.Image_Header {
-  width: 120px;
-  height: 120px;
-  margin: none;
-  object-fit: contain;
-  position: relative;
-  z-index: 1;
-  margin-bottom: 15px;
+/* =========================
+   Category Scroll
+========================= */
+
+.job-scroll {
+  display: flex;
+  align-items: center;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  gap: 10px;
+  padding: 15px 10px;
+  margin: 0 40px;
+  min-height: 85px;
+
+  border-radius: 16px;
+  scroll-behavior: smooth;
+  background: #ffffffc9;
+
+  box-sizing: border-box;
+  width: auto;
+
+  -webkit-overflow-scrolling: touch;
 }
 
-.service-section {
-  scroll-margin-top: 20px;
+.job-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.job-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.job-scroll::-webkit-scrollbar-thumb {
+  background: #d4b896;
+  border-radius: 10px;
+}
+
+.job-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b38b5b;
+}
+
+/* =========================
+   Category Buttons
+========================= */
+
+.button2 {
+  background-color: #e37f22;
+  border: none;
+  border-radius: 10px;
+
+  height: 42px;
+  width: 160px;
+  flex: 0 0 auto;
+
+  font-family: "Kanit", sans-serif;
+  color: white;
+  font-weight: 300;
+  font-size: 15px;
+
+  padding: 5px 10px;
+  cursor: pointer;
+
+  transition: background 0.3s, transform 0.2s;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.button2:hover {
+  background-color: #b07847;
+  transform: scale(1.04);
+}
+
+.button2.active {
+  background-color: #7a4f1e;
+  box-shadow: 0 0 0 3px rgba(227, 127, 34, 0.4);
+}
+
+/* =========================
+   Clear Button
+========================= */
+
+.buttonRed {
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+
+  font-family: "Kanit", sans-serif;
+  color: #555;
+  font-size: 16px;
+  font-weight: 400;
+
+  padding: 4px 10px;
+  cursor: pointer;
+
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.buttonRed:hover {
+  background-color: #f70d0d;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* =========================
+   Show Section
+========================= */
+
+.show {
+  width: 95%;
+  margin: 1.5rem auto;
+  position: relative;
 }
 
 .show-content {
@@ -312,44 +362,205 @@
   position: relative;
 }
 
-.Name_Banner{
+.show .buttonRed {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+}
+
+/* =========================
+   Job Grid
+========================= */
+
+.job {
+  background-color: #eee8e0;
+  width: 90%;
+  height: auto;
+
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  text-align: center;
   justify-content: center;
-  gap: 12px;
-  width: auto;
-  font-size: 72px;
-  font-weight: 500;
-      z-index: 1;
+  align-items: center;
+  flex-wrap: wrap;
 
+  gap: 10px;
+  margin: 0 auto;
+  padding: 24px;
+
+  border-radius: 16px;
+  box-sizing: border-box;
 }
 
-.Fix{
-  color: #ffffff;
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 420px;
+  }
+
+  .Name_Banner {
+    font-size: 60px;
+    gap: 8px;
+  }
+
+  .Image_Header {
+    width: 100px;
+    height: 100px;
+  }
+
+  .hero-text h1 {
+    font-size: 30px;
+  }
+
+  .hero-text p {
+    font-size: 18px;
+  }
+
+  .job-scroll {
+    margin: 0 20px;
+  }
+
+  .f1 {
+    font-size: 32px;
+  }
 }
 
-.Chang{
-  color: #fc8422;
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 390px;
+    padding: 35px 15px;
+    background-position: center;
+  }
+
+  .Name_Banner {
+    font-size: 43px;
+    gap: 5px;
+    margin-bottom: 15px;
+  }
+
+  .Image_Header {
+    width: 75px;
+    height: 75px;
+    margin-bottom: 5px;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .hero-text h1 {
+    font-size: 23px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .hero-text p {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+
+  /* ปิด Typewriter บนมือถือเพื่อป้องกันข้อความล้น */
+  .typewriter {
+    display: block;
+    width: 100%;
+    white-space: normal;
+    overflow: visible;
+    border-right: none;
+    animation: none;
+  }
+
+  .hero-search {
+    gap: 7px;
+  }
+
+  .i3 {
+    height: 43px;
+    font-size: 14px;
+    padding: 5px 10px;
+  }
+
+  .hero-search button {
+    height: 43px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .f1 {
+    font-size: 25px;
+    margin: 20px 0 10px;
+  }
+
+  .job-scroll {
+    margin: 0 10px;
+    padding: 12px 8px;
+    min-height: 65px;
+    gap: 8px;
+    border-radius: 10px;
+  }
+
+  .button2 {
+    width: 115px;
+    height: 38px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+
+  .show {
+    width: 100%;
+    margin: 15px auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .job {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    gap: 8px;
+  }
 }
 
-.typewriter {
-  display: inline-block;
-  overflow: hidden;
-  white-space: nowrap;
-  border-right: 3px solid #333;      /* เคอร์เซอร์ */
-  width: 0;
-  animation:
-    typing 3s steps(20) forwards,    /* 20 = จำนวนตัวอักษร */
-    blink 0.7s step-end infinite;
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 380px) {
+  .hero {
+    min-height: 350px;
+    padding: 25px 12px;
+  }
+
+  .Name_Banner {
+    font-size: 36px;
+  }
+
+  .Image_Header {
+    width: 65px;
+    height: 65px;
+  }
+
+  .hero-text h1 {
+    font-size: 20px;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+  }
+
+  .hero-search button {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .button2 {
+    width: 105px;
+    font-size: 12px;
+  }
 }
 
-@keyframes typing {
-  from { width: 0; }
-  to   { width: 100%; }
-}
-
-@keyframes blink {
-  50% { border-color: transparent; }
-}

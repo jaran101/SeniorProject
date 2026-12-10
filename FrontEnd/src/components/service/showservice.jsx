@@ -12,7 +12,7 @@ export default function ShowService({ service }) {
   const userId = JSON.parse(localStorage.getItem("user"))?.payload?.id;
   const receiverId = service?.Users_Id;
   const token = localStorage.getItem("token");
-
+  console.log(service.User.Users_Id)
   // โหลดข้อมูลผู้ใช้ที่เป็นเจ้าของบริการ
   useEffect(() => {
     const fetchUser = async () => {
@@ -66,7 +66,7 @@ export default function ShowService({ service }) {
         otherUserName: `${
           receiverData?.First_Name ?? service?.First_Name
         } ${receiverData?.Last_Name ?? service?.Last_Name}`,
-        message: "สนใจงานบริการนี้ครับ",
+        message: `สนใจงาน(บริการ: ${service?.Title})`,
       },
     });
   }
@@ -110,7 +110,9 @@ export default function ShowService({ service }) {
 
   return (
     <section className="service-page">
-      <div className="service-card">
+      <div
+       className="service-card"
+       >
         <div className="service-image-wrap">
           <img
             className="imgservice"
@@ -205,10 +207,11 @@ export default function ShowService({ service }) {
               </div>
             </div>
 
-            {token && (
-              <button className="buttonMessage" onClick={handleChatClick}>
+            {token && service.User.Users_Id !== userId && (
+                    <button className="buttonMessage" onClick={handleChatClick}>
                 ติดต่อผู้รับงาน
               </button>
+
             )}
           </div>
           <div>

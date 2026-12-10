@@ -1,6 +1,16 @@
 .chat-container {
   display: flex;
-  height: 100%;
   width: 100%;
+
+  /* ความสูงเต็มหน้าจอ หัก Header หลักของเว็บไซต์ */
+  height: calc(100dvh - 40px);
+
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ป้องกันลูกทั้งสองขยายตามเนื้อหา */
+.chat-container > * {
   min-height: 0;
 }
