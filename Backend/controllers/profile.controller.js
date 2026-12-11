@@ -56,35 +56,7 @@ export const upProfile = async (req, res, next) => {
     next(err);
   }
 };
-export const deleteUser = async (req, res, next) => {
-  try {
-    const {Users_Id,DeleteUser_Id}=req.body
-    const user = await prisma.users.findUnique({
-      where: {
-        Users_Id: Number(DeleteUser_Id),
-      },
-    });
-    if (!user) {
-      createError(404, "User not found");
-    }
-    const checkroleuser = await prisma.users.findUnique({
-      where: {
-        Users_Id: Number(Users_Id),
-      },
-    });
-    if (checkroleuser.Role !== "ADMIN") {
-      createError(403, "Only Admin can delete user");
-    }
-    await prisma.users.delete({
-      where: {
-        Users_Id: Number(DeleteUser_Id),
-      },
-    });
-    res.json({ message: "Delete User Success", });
-  } catch (err) {
-    next(err);
-  }
-};
+
 export const getMyProfile = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -127,7 +99,15 @@ export const getProfileById = async (req, res, next) => {
 export const updateProfile = async (req, res, next) => {
   try {
     const { Users_Id, First_Name, Last_Name, Phone, Gender, Birth_Date } = req.body;
-    let Avatar
+    let Avatar;
+    const user = await prisma.users.findUnique({
+      where: {
+        Users_Id: Number(Users_Id)
+      }
+    });
+    if (!user) {
+      createError(404, "User not found");
+    }
     const profile = await prisma.profiles.findUnique({
       where: {
         Users_Id: Number(Users_Id)
@@ -149,7 +129,6 @@ export const updateProfile = async (req, res, next) => {
         Users_Id: Number(Users_Id)
       },
       data: {
-        Users_Id: Number(Users_Id),
         First_Name,
         Last_Name,
         Phone,
@@ -210,31 +189,6 @@ export const updatePassword = async (req, res, next) => {
       }
     });
     res.json({ message: "update password success" });
-  } catch (err) {
-    next(err);
-  }
-};
-
-export const updateRole = async (req, res, next) => {
-  try {
-    const { Users_Id, Role } = req.body;
-    const user = await prisma.users.findUnique({
-      where: {
-        Users_Id: Number(Users_Id)
-      }
-    });
-    if (!user) {
-      createError(404, "User not found");
-    }
-    const result = await prisma.users.update({
-      where: {
-        Users_Id: Number(Users_Id)
-      },
-      data: {
-        Role
-      }
-    });
-    res.json({ message: "update role success", result });
   } catch (err) {
     next(err);
   }
