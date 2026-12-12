@@ -197,3 +197,64 @@ export const adminDeleteService = async (req, res, next) => {
     next(err);
   }
 };
+
+export const adminUpdateUser = async (req, res, next) => {
+  try {
+    const { Users_Id, Email, Password, Status } = req.body;
+    const { UserEdit_Id } = req.params;
+    const admin = await prisma.users.findUnique({
+      where: {
+        Users_Id: Number(Users_Id)
+      }
+    });
+    if (!admin) {
+      createError(404, "Admin not found");
+    }
+    if (admin.Role !== "ADMIN") {
+      createError(403, "You are not an admin");
+    }
+    const user = await prisma.users.findUnique({
+      where: {
+        Users_Id: Number(UserEdit_Id)
+      }
+    });
+    if (!user) {
+      createError(404, "User not found");
+    }
+    if (Email && Email !== user.Email) {
+      const checkEmail = await prisma.users.findUnique({
+        where: {
+          Email: Email
+        }
+      });
+      if (checkEmail) {
+        createError(400, "Email already exists");
+      }
+    }
+    let hashPassword;
+    if (Password) {
+      hashPassword = bcrypt.hashSync(Password, 10);
+    }
+    const result = await prisma.users.update({
+      where: {
+        Users_Id: Number(UserEdit_Id)
+      },
+      data: {
+        Email: Email ? Email : undefined,
+        Password: hashPassword,
+        Status: Status ? Status : undefined
+      },
+      select: {
+        Users_Id: true,
+        Email: true,
+        Role: true,
+        Status: true,
+        Created_At: true,
+        Updated_At: true
+      }
+    });
+    res.json({ message: "Admin Update User Success", result });
+  } catch (err) {
+    next(err);
+  }
+};
