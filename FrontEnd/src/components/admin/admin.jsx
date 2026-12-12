@@ -5,6 +5,7 @@ import "./admin.css";
 import ReadeReport from "./ReadeReport.jsx";
 import ManageService from "./ManageService.jsx";
 import ManageUser from "./ManageUser.jsx";
+import MenageOrder from "./MenageOrder.jsx";
 export default function Admin() {
   const [amountUser, setAmountUser] = useState(0);
   const [amountService, setAmountService] = useState(0);
@@ -78,7 +79,37 @@ export default function Admin() {
     }
   }, [Id]);
 
-  
+  const handleDeleteService = async (serviceId) => {
+    const confirmDelete = window.confirm("คุณต้องการลบบริการนี้หรือไม่?");
+
+    if (!confirmDelete) return;
+
+    try {
+      const response = await api.delete(`/adminremoveservice/${serviceId}`, {
+        data: {
+          Users_Id: Id,
+        },
+        headers: {
+          authorization: token,
+        },
+      });
+
+      if (response.status === 200) {
+        alert("ลบบริการสำเร็จ");
+
+        // อัปเดตรายการบริการ
+        setAllService((prev) =>
+          prev.filter((item) => item.Service_Id !== Number(serviceId)),
+        );
+
+        // อัปเดตจำนวนบริการ
+        setAmountService((prev) => Math.max(0, prev - 1));
+      }
+    } catch (error) {
+      console.error("Error deleting service:", error);
+      alert(error.response?.data?.message || "เกิดข้อผิดพลาดในการลบบริการ");
+    }
+  };
 
   return (
     <div className="AdminPage">
@@ -109,7 +140,7 @@ export default function Admin() {
           <p>บริการทั้งหมด: {amountService} งาน</p>
         </div>
 
-        <div className="Leng_Data">
+        <div className="Leng_Data" onClick={() => changePage("MenageOrder")}>
           <ClipboardList className="icon-boy" />
           <p>คำสั่งทั้งหมด: {amountOrder.length} งาน</p>
         </div>
@@ -133,8 +164,13 @@ export default function Admin() {
           <ManageUser allUser={allUser} token={token} fetchData={fetchData} />
         )}
         {page === "Service" && (
-          <ManageService allService={AllService} token={token} />
+          <ManageService
+            allService={AllService}
+            token={token}
+            onDeleteService={handleDeleteService}
+          />
         )}
+        {page === "MenageOrder" && <MenageOrder amountOrder={amountOrder} />}
       </div>
     </div>
   );

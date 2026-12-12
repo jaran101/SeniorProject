@@ -6,7 +6,9 @@
 .chat-room {
   display: flex;
   flex-direction: column;
-  
+  padding: 10px;
+  border-radius: 10px;
+  border: 5px solid rgb(255, 255, 255) ;
   flex: 1;
   width: 100%;
   height: 100%;
@@ -22,13 +24,13 @@
 .chat-header {
   display: flex;
   align-items: center;
-
+  margin-top: 20px;
   min-height: 55px;
   padding: 8px 16px;
-
-  background-color: #d4b39f;
+  margin-top: 35px;
+  background-color: #d4b39f00;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-
+  padding-left: 25px;
   flex-shrink: 0;
 }
 
@@ -38,6 +40,12 @@
   font-weight: 500;
   margin: 0;
   overflow-wrap: anywhere;
+  color: #ffffff;
+  text-align: center;
+  align-items: center;
+  display: flex;
+  gap: 12px;
+
 }
 
 /* ================================
@@ -51,6 +59,7 @@
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
+  background-color: rgb(236, 222, 210);
 }
 
 
@@ -349,6 +358,7 @@
   .chat-header {
     min-height: 48px;
     padding: 8px 12px;
+    margin-top: 60px;
   }
 
   .HeaderName {
@@ -443,4 +453,11 @@
   .chat-boq-button {
     grid-row: 3;
   }
+}
+
+.AvatarOther{
+  height: 50px;
+  width: auto;
+  background-color: #ffffff;
+  border-radius: 50%;
 }

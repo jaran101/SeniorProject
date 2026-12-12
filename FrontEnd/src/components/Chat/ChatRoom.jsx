@@ -25,25 +25,67 @@ export default function ChatRoom({
   const [previewUrl, setPreviewUrl] = useState(null);
   const fileInputRef = useRef(null);
   const messagesEndRef = useRef(null);
+  const [hasBoq, setHasBoq] = useState(null);
   const lastMessage = messages[messages.length - 1];
-  const canOfferAgain = lastMessage?.Type === "PRICE_ACCEPT";
+  const [checkingBoq, setCheckingBoq] = useState(false);
   const [showBOQ, setShowBOQ] = useState(false);
   const Tech_Id = room ? (isTechnician ? currentUserId : otherUserId) : null;
   const User_Id = room ? (isTechnician ? otherUserId : currentUserId) : null;
   const navigate = useNavigate();
   // useMatchedOrder----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  const { orderId, loading, error } = useMatchedOrder(
+  const { orderId, orderStatus, loading, error } = useMatchedOrder(
     Tech_Id,
     room?.Service_Id,
     User_Id,
-    "ACCEPTED", //targetStatus
   );
 
-  useEffect(() => {
-    if (error) {
-      console.warn("useMatchedOrder error:", error);
-    }
-  }, [error]);
+  // ตรวจสอบสถานะ Order
+  const isOrderCompleted = orderStatus === "COMPLETED";
+
+  // สถานะที่อนุญาตให้เสนอราคาใหม่
+  const allowedOfferStatuses = ["COMPLETED", "CANCELLED"];
+
+  // ป้องกันกรณี messages ยังไม่มีข้อมูล
+  const chatMessages = Array.isArray(messages) ? messages : [];
+
+  // 1. หา PRICE_OFFER ล่าสุดจาก Chat_Id
+  const latestPriceOffer = chatMessages
+    .filter((msg) => msg.Type === "PRICE_OFFER")
+    .reduce((latest, current) => {
+      if (!latest || Number(current.Chat_Id) > Number(latest.Chat_Id)) {
+        return current;
+      }
+
+      return latest;
+    }, null);
+
+  // 2. ค้นหา PRICE_ACCEPT หรือ PRICE_REJECT
+  // ที่เกิดขึ้นหลัง PRICE_OFFER ล่าสุด
+  const offerResponses = latestPriceOffer
+    ? chatMessages
+        .filter(
+          (msg) =>
+            Number(msg.Chat_Id) > Number(latestPriceOffer.Chat_Id) &&
+            ["PRICE_ACCEPT", "PRICE_REJECT"].includes(msg.Type),
+        )
+        .sort((a, b) => Number(a.Chat_Id) - Number(b.Chat_Id))
+    : [];
+
+  // 3. ตรวจสอบว่า PRICE_OFFER ล่าสุดได้รับคำตอบหรือยัง
+  const offerResponse = offerResponses[0] || null;
+
+  const isPriceOfferPending =
+    latestPriceOffer !== null && offerResponse === null;
+
+  // 4. ตรวจสอบสิทธิ์เสนอราคาใหม่
+  const canOfferAgain =
+    allowedOfferStatuses.includes(orderStatus) && !isPriceOfferPending;
+
+  // 5. ตรวจสอบสิทธิ์สร้าง BOQ
+  // อนุญาตให้สร้าง BOQ เมื่อ Order เป็น ACCEPTED
+  // และ PRICE_OFFER ล่าสุดได้รับคำตอบแล้ว
+  const canCreateBoq =
+    orderStatus === "ACCEPTED" && !isPriceOfferPending && hasBoq === false;
 
   //useEffect Preview----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   useEffect(() => {
@@ -62,11 +104,53 @@ export default function ChatRoom({
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
+  useEffect(() => {
+    if (!orderId) {
+      setHasBoq(false);
+      return;
+    }
+
+    let cancelled = false;
+
+    const checkBoq = async () => {
+      try {
+        setCheckingBoq(true);
+
+        const response = await api.get(`/readboqorder/${orderId}`);
+
+        if (cancelled) return;
+
+        setHasBoq(Boolean(response.data.result));
+      } catch (err) {
+        if (cancelled) return;
+
+        if (err.response?.status === 404) {
+          // ยังไม่มี BOQ
+          setHasBoq(false);
+        } else {
+          // ตรวจสอบไม่สำเร็จ
+          console.error("Check BOQ Error:", err);
+          setHasBoq(null);
+        }
+      } finally {
+        if (!cancelled) {
+          setCheckingBoq(false);
+        }
+      }
+    };
+
+    checkBoq();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [orderId, messages]);
+
   //-------------------------
   //Function HandleSend
   //-------------------------
   if (!room) {
-    return <p>ยังไม่ได้เลือกห้องแชท</p>;
+    return <p></p>;
   }
   function handleSend() {
     if (text.trim() === "" && !file) return;
@@ -139,7 +223,14 @@ export default function ChatRoom({
   return (
     <div className="chat-room">
       <div className="chat-header">
-        <p className="HeaderName">{room.otherUserName}</p>
+        <p className="HeaderName">
+          <img
+            className="AvatarOther"
+            src={`http://localhost:3000/uploads/${room.otherUserAvatar}`}
+            alt=""
+          />
+          {room.otherUserName}
+        </p>
       </div>
 
       <div className="chat-messages">
@@ -292,17 +383,34 @@ export default function ChatRoom({
             <button
               className="chat-offer-button"
               onClick={() => setShowOfferModal(true)}
-              disabled={showOfferModal}
+              disabled={showOfferModal || loading}
+              title="เสนอราคา"
             >
               เสนอราคา
             </button>
           )}
-
           {isTechnician && (
             <button
               className="chat-boq-button"
               onClick={() => setShowBOQ(!showBOQ)}
-              disabled={showOfferModal || loading || !orderId}
+              disabled={
+                showOfferModal ||
+                loading ||
+                checkingBoq ||
+                !orderId ||
+                !canCreateBoq
+              }
+              title={
+                checkingBoq
+                  ? "กำลังตรวจสอบ BOQ"
+                  : hasBoq
+                    ? "Order นี้มี BOQ แล้ว ไม่สามารถสร้างซ้ำได้"
+                    : isPriceOfferPending
+                      ? "กรุณารอการตอบรับหรือปฏิเสธข้อเสนอก่อน"
+                      : orderStatus !== "ACCEPTED"
+                        ? "ต้องมี Order สถานะ ACCEPTED ก่อน"
+                        : "สร้างรายการ"
+              }
             >
               {showBOQ ? "ปิดรายการ" : "สร้างรายการ"}
             </button>

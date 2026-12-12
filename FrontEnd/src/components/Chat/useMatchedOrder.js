@@ -1,18 +1,25 @@
+
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-function useMatchedOrder(Tech_Id, Service_Id, User_Id, targetStatus) {
+function useMatchedOrder(Tech_Id, Service_Id, User_Id) {
   const [orderId, setOrderId] = useState(null);
+  const [orderStatus, setOrderStatus] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!Tech_Id || !Service_Id || !User_Id) {
-      setLoading(false);
-      return;
-    }
+    let cancelled = false;
 
     const fetchOrder = async () => {
+      if (!Tech_Id || !Service_Id || !User_Id) {
+        setOrderId(null);
+        setOrderStatus(null);
+        setError(null);
+        setLoading(false);
+        return;
+      }
+
       setLoading(true);
       setError(null);
 
@@ -21,61 +28,75 @@ function useMatchedOrder(Tech_Id, Service_Id, User_Id, targetStatus) {
           `http://localhost:3000/api/readtechorder/${Tech_Id}`,
           {
             headers: {
-              authorization: localStorage.getItem("token")
-            }
+              authorization: localStorage.getItem("token"),
+            },
           }
         );
 
+        if (cancelled) return;
+
         const allOrders = res.data.result || [];
 
-        let matched = allOrders.filter(
-          (o) => String(o.Service_Id) === String(Service_Id)
+        // ค้นหา Order ของช่าง ลูกค้า และบริการนี้
+        const matched = allOrders.filter(
+          (order) =>
+            String(order.Service_Id) === String(Service_Id) &&
+            String(order.Users_Id) === String(User_Id)
         );
-
-        matched = matched.filter(
-          (o) => String(o.Users_Id) === String(User_Id)
-        );
-
-        if (targetStatus) {
-          matched = matched.filter(
-            (o) => o.Status === targetStatus
-          );
-        }
 
         if (matched.length === 0) {
           setOrderId(null);
-          setError("ไม่พบ Order");
+          setOrderStatus(null);
           return;
         }
 
-        matched.sort(
-          (a, b) =>
-            new Date(b.Created_At) - new Date(a.Created_At)
-        );
+        // เรียงจาก Order ที่สร้างล่าสุด
+        matched.sort((a, b) => {
+          return (
+            new Date(b.Created_At).getTime() -
+            new Date(a.Created_At).getTime()
+          );
+        });
 
-        setOrderId(matched[0].Order_Id);
+        const latestOrder = matched[0];
+
+        // console.log("Order ที่เลือก:", latestOrder);
+
+        setOrderId(latestOrder.Order_Id);
+        setOrderStatus(latestOrder.Status);
 
       } catch (err) {
-        console.error(err);
+        if (cancelled) return;
+
+        console.error("Fetch Order Error:", err);
+
         setOrderId(null);
+        setOrderStatus(null);
 
         setError(
           err?.response?.data?.message ||
           "เกิดข้อผิดพลาดในการดึง Order"
         );
+
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     };
 
     fetchOrder();
 
-  }, [Tech_Id, Service_Id, User_Id, targetStatus]);
+    return () => {
+      cancelled = true;
+    };
+  }, [Tech_Id, Service_Id, User_Id]);
 
   return {
     orderId,
+    orderStatus,
     loading,
-    error
+    error,
   };
 }
 

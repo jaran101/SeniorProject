@@ -1,16 +1,29 @@
-import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+
+import { useEffect, useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import useUser from "../hooks/useUser";
 import isTokenExpired from "../../utils/isTokenExpired";
-import { House, UserRound, MessageCircle, Flag, LogOut } from "lucide-react";
-import Logout from "../Logout";
+
+import {
+  House,
+  UserRound,
+  MessageCircle,
+  Flag,
+  LogOut,
+} from "lucide-react";
+
 export default function Header() {
   const navigate = useNavigate();
+
   const [scrolled, setScrolled] = useState(false);
   const [user, setUser] = useState(null);
+
   const { profileUser, loading } = useUser();
   const token = localStorage.getItem("token");
 
+  const headerRef = useRef(null);
+
+  // ตรวจสอบข้อมูลผู้ใช้งาน
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     const storedToken = localStorage.getItem("token");
@@ -42,13 +55,11 @@ export default function Header() {
     if (!scrollContainer) return;
 
     const handleScroll = () => {
-      // console.log("Content Scroll:", scrollContainer.scrollTop);
       setScrolled(scrollContainer.scrollTop > 50);
     };
 
     scrollContainer.addEventListener("scroll", handleScroll);
 
-    // ตรวจสอบตำแหน่งเริ่มต้น
     handleScroll();
 
     return () => {
@@ -56,15 +67,48 @@ export default function Header() {
     };
   }, []);
 
+  // Logout
   const handleLogout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
+
     alert("Logout successful!");
-    window.location.href = "/"; // Redirect to login page
+    window.location.href = "/";
   };
 
+  // ตรวจสอบความสูง Header อัตโนมัติ
+  useEffect(() => {
+    const header = headerRef.current;
+
+    if (!header) return;
+
+    const updateHeaderHeight = () => {
+      const height = header.getBoundingClientRect().height;
+
+      document.documentElement.style.setProperty(
+        "--main-header-height",
+        `${height}px`
+      );
+    };
+
+    updateHeaderHeight();
+
+    const observer = new ResizeObserver(() => {
+      updateHeaderHeight();
+    });
+
+    observer.observe(header);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
-    <header className={`header ${scrolled ? "scrolled" : ""}`}>
+    <header
+      ref={headerRef}
+      className={`header ${scrolled ? "scrolled" : ""}`}
+    >
       <div className="header-brand">
         <span className="brand-name">Fix Chang</span>
 
@@ -75,14 +119,19 @@ export default function Header() {
             : {profileUser.First_Name} {profileUser.Last_Name}
           </span>
         ) : (
-          <span className="brand-user">ยังไม่ได้ลงทะเบียนเข้าใช้งาน</span>
+          <span className="brand-user">
+            ยังไม่ได้ลงทะเบียนเข้าใช้งาน
+          </span>
         )}
       </div>
 
       <div className="menu">
         {user ? (
           <div>
-            <button className="Button_Home" onClick={() => navigate("/")}>
+            <button
+              className="Button_Home"
+              onClick={() => navigate("/")}
+            >
               <House size={20} />
               Home
             </button>
@@ -95,22 +144,36 @@ export default function Header() {
               บัญชี
             </button>
 
-            <button className="Button_Home" onClick={() => navigate("/chat")}>
+            <button
+              className="Button_Home"
+              onClick={() => navigate("/chat")}
+            >
               <MessageCircle size={20} />
               ข้อความ
             </button>
-            <button className="Button_Home" onClick={() => navigate("/report")}>
+
+            <button
+              className="Button_Home"
+              onClick={() => navigate("/report")}
+            >
               <Flag size={20} />
               รายงาน
             </button>
-            <button className="Button_Home" onClick={handleLogout}>
+
+            <button
+              className="Button_Home"
+              onClick={handleLogout}
+            >
               <LogOut size={20} />
               LogOut
             </button>
           </div>
         ) : (
           <div className="menu">
-            <button className="Button_Home" onClick={() => navigate("/lar")}>
+            <button
+              className="Button_Home"
+              onClick={() => navigate("/lar")}
+            >
               login
             </button>
           </div>

@@ -1,16 +1,251 @@
 .chat-container {
   display: flex;
+  flex: 1;
   width: 100%;
 
-  /* ความสูงเต็มหน้าจอ หัก Header หลักของเว็บไซต์ */
-  height: calc(100dvh - 40px);
-
+  min-width: 0;
   min-height: 0;
+    background-color: #867b74;
   overflow: hidden;
-  box-sizing: border-box;
 }
 
 /* ป้องกันลูกทั้งสองขยายตามเนื้อหา */
 .chat-container > * {
   min-height: 0;
+}
+
+/* พื้นที่ทั้งหมดของหน้าแชท */
+.chat-layout {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* แถบเครื่องมือ */
+.chat-toolbar {
+  height: 45px;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+/* ปุ่มเปิดปิด Sidebar */
+.toggle-roomlist {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #8b6347;
+  cursor: pointer;
+}
+
+.toggle-roomlist:hover {
+  background-color: #e3c9a8;
+}
+
+/* พื้นที่แสดงรายการและห้องแชท */
+.chat-container {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.roomlist-sidebar {
+  width: 250px;
+  flex: 0 0 250px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  transition: width 0.3s ease, flex-basis 0.3s ease;
+}
+
+/* เปิด Sidebar */
+.roomlist-sidebar.open {
+  width: 250px;
+  flex-basis: 250px;
+}
+
+/* ปิด Sidebar */
+.roomlist-sidebar.closed {
+  width: 0;
+  flex-basis: 0;
+  border: none;
+}
+
+/* ให้ RoomList เลื่อนภายในตัวเอง */
+.roomlist-sidebar .room-list {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* พื้นที่สนทนา */
+.chat-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* พื้นที่ทั้งหมดของหน้าแชท */
+.chat-layout {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  /* ความสูงหน้าจอ หักความสูง Header หลัก */
+  height: calc(100dvh - 40px);
+
+  min-height: 0;
+  min-width: 0;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  /* ไม่ต้องใช้ margin-top */
+  margin-top: 0;
+}
+
+/* แถบเครื่องมือ */
+.chat-toolbar {
+  height: 45px;
+  min-height: 45px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 12px;
+
+  box-sizing: border-box;
+  flex-shrink: 0;
+
+  background-color: #f8f5f0;
+  border-bottom: 1px solid #e3c9a8;
+}
+
+/* ปุ่มเปิดปิด Sidebar */
+.toggle-roomlist {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #8b6347;
+
+  cursor: pointer;
+}
+
+.toggle-roomlist:hover {
+  background-color: #e3c9a8;
+}
+
+/* พื้นที่แสดงรายการและห้องแชท */
+.chat-container {
+  display: flex;
+
+  flex: 1;
+  width: 100%;
+
+  min-height: 0;
+  min-width: 0;
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ป้องกันลูกขยายเกินพื้นที่ */
+.chat-container > * {
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Sidebar */
+.roomlist-sidebar {
+  width: 250px;
+  flex: 0 0 250px;
+
+  height: 100%;
+  min-height: 0;
+
+  overflow: hidden;
+
+  transition: width 0.3s ease, flex-basis 0.3s ease;
+}
+
+/* เปิด Sidebar */
+.roomlist-sidebar.open {
+  width: 250px;
+  flex-basis: 250px;
+}
+
+/* ปิด Sidebar */
+.roomlist-sidebar.closed {
+  width: 0;
+  flex-basis: 0;
+  border: none;
+}
+
+/* รายการห้องแชท */
+.roomlist-sidebar .room-list {
+  width: 100%;
+  height: 100%;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+}
+
+/* พื้นที่สนทนา */
+.chat-main {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  height: 100%;
+
+  overflow: hidden;
+}
+
+/* รองรับหน้าจอมือถือ */
+@media (max-width: 768px) {
+  .roomlist-sidebar {
+    width: 200px;
+    flex-basis: 200px;
+  }
+
+  .roomlist-sidebar.open {
+    width: 200px;
+    flex-basis: 200px;
+  }
 }

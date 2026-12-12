@@ -41,7 +41,7 @@ function ZoomTracker({ onZoomChange }) {
   return null;
 }
 
-export default function UpdateAddress({ myId, address }) {
+export default function UpdateAddress({ myId, address,onAddressUpdated }) {
   const [position, setPosition] = useState([13.7563, 100.5018]);
   const [zoom, setZoom] = useState(13);
 
@@ -216,7 +216,9 @@ export default function UpdateAddress({ myId, address }) {
           Is_Default: address.Is_Default,
         },
       );
+
       alert("แก้ไขที่อยู่สำเร็จ");
+      onAddressUpdated?.();
       console.log(response.data.message);
     } catch (error) {
       console.error(error);

@@ -50,7 +50,7 @@ import "./components/service/showservice.css";
 function Layout({ children }) {
   return (
     <div className="page">
-      <Header/>
+      <Header />
 
       <div className="content">
         <div className="content-body">
@@ -62,7 +62,6 @@ function Layout({ children }) {
     </div>
   );
 }
-
 function Layoutll({ children }) {
   return (
     <div className="page">
