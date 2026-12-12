@@ -85,7 +85,9 @@ export const getProfileById = async (req, res, next) => {
         Last_Name: true,
         Avatar: true,
         Phone: true,
-        PromptPay_Id: true
+        PromptPay_Id: true,
+        Birth_Date:true,
+        Gender:true
       }
     });
     if (!profile) {
@@ -98,7 +100,8 @@ export const getProfileById = async (req, res, next) => {
 };
 export const updateProfile = async (req, res, next) => {
   try {
-    const { Users_Id, First_Name, Last_Name, Phone, Gender, Birth_Date } = req.body;
+    const {Users_Id,First_Name,Last_Name,Phone,
+      Gender,Birth_Date,PromptPay_Id} = req.body;
     let Avatar;
     const user = await prisma.users.findUnique({
       where: {
@@ -134,6 +137,7 @@ export const updateProfile = async (req, res, next) => {
         Phone,
         Gender,
         Birth_Date: Birth_Date ? new Date(Birth_Date) : null,
+        PromptPay_Id,
         Avatar
       }
     });

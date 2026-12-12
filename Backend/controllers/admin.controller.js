@@ -4,8 +4,9 @@ import fs from "fs";
 import bcrypt from "bcrypt";
 export const adminUpdateProfile = async (req, res, next) => {
   try {
-    const { Users_Id, First_Name, Last_Name, Phone, Gender, Birth_Date } = req.body;
-    const {UserEdit_Id}= req.params
+    const {Users_Id,First_Name,Last_Name,Phone,
+      Gender,Birth_Date,PromptPay_Id} = req.body;
+    const { UserEdit_Id } = req.params;
     let Avatar;
     const admin = await prisma.users.findUnique({
       where: {
@@ -44,6 +45,7 @@ export const adminUpdateProfile = async (req, res, next) => {
         Phone,
         Gender,
         Birth_Date: Birth_Date ? new Date(Birth_Date) : null,
+        PromptPay_Id,
         Avatar
       }
     });
