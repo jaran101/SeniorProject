@@ -1,6 +1,5 @@
-
 import { useEffect, useState } from "react";
-import { api }from "../api.js";
+import { api } from "../api.js";
 import { object, string } from "yup";
 import "./editprofile.css";
 import CustomerMap from "./map/CustomerMap.jsx";
@@ -17,9 +16,18 @@ const profileSchema = object().shape({
 });
 
 const months = [
-  "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน",
-  "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม",
-  "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม",
+  "มกราคม",
+  "กุมภาพันธ์",
+  "มีนาคม",
+  "เมษายน",
+  "พฤษภาคม",
+  "มิถุนายน",
+  "กรกฎาคม",
+  "สิงหาคม",
+  "กันยายน",
+  "ตุลาคม",
+  "พฤศจิกายน",
+  "ธันวาคม",
 ];
 
 export default function Editprofile({
@@ -34,11 +42,10 @@ export default function Editprofile({
   const [phone, setPhone] = useState("");
   const [gender, setGender] = useState("MALE");
   const [birthday, setBirthday] = useState("");
-
+  const [Emails, setEmails] = useState("");
   const [day, setDay] = useState("");
   const [month, setMonth] = useState("");
   const [yearBE, setYearBE] = useState("");
-
   const [avatar, setAvatar] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -46,11 +53,14 @@ export default function Editprofile({
   const [show, setShow] = useState(false);
 
   const currentYearBE = new Date().getFullYear() + 543;
-  const years = Array.from(
-    { length: 100 },
-    (_, i) => currentYearBE - i
-  );
+  const years = Array.from({ length: 100 }, (_, i) => currentYearBE - i);
   const days = Array.from({ length: 31 }, (_, i) => i + 1);
+
+  useEffect(() => {
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+    setEmails(user.payload?.email || "");
+  }, []);
 
   // โหลดข้อมูลโปรไฟล์เดิม
   useEffect(() => {
@@ -68,9 +78,7 @@ export default function Editprofile({
     setBirthday(birthDate);
 
     if (birthDate) {
-      const [year, monthValue, dayValue] = birthDate
-        .split("-")
-        .map(Number);
+      const [year, monthValue, dayValue] = birthDate.split("-").map(Number);
 
       setYearBE(String(year + 543));
       setMonth(String(monthValue - 1));
@@ -86,9 +94,7 @@ export default function Editprofile({
 
     // ถ้าเปลี่ยนโปรไฟล์ ให้ล้าง Preview URL รูปที่เลือกใหม่
     setPreviewUrl(
-      profile.Avatar
-        ? `http://localhost:3000/uploads/${profile.Avatar}`
-        : null
+      profile.Avatar ? `http://localhost:3000/uploads/${profile.Avatar}` : null,
     );
   }, [profile]);
 
@@ -102,11 +108,7 @@ export default function Editprofile({
   }, [previewUrl]);
 
   // เปลี่ยนวันเกิดจาก พ.ศ. เป็น ค.ศ.
-  const handleBirthdayChange = (
-    newDay,
-    newMonth,
-    newYearBE
-  ) => {
+  const handleBirthdayChange = (newDay, newMonth, newYearBE) => {
     setDay(newDay);
     setMonth(newMonth);
     setYearBE(newYearBE);
@@ -160,7 +162,7 @@ export default function Editprofile({
     try {
       await profileSchema.validate(
         { firstName, lastName, phone, gender, birthday },
-        { abortEarly: false }
+        { abortEarly: false },
       );
     } catch (validationError) {
       if (validationError.name === "ValidationError") {
@@ -191,15 +193,11 @@ export default function Editprofile({
         formData.append("file", avatar);
       }
 
-      const response = await api.patch(
-        "/updateprofile",
-        formData,
-        {
-          headers: {
-            authorization: localStorage.getItem("token"),
-          },
-        }
-      );
+      const response = await api.patch("/updateprofile", formData, {
+        headers: {
+          authorization: localStorage.getItem("token"),
+        },
+      });
 
       alert("บันทึกสำเร็จ!");
       onProfileUpdated?.(response.data.result);
@@ -208,7 +206,7 @@ export default function Editprofile({
 
       alert(
         "เกิดข้อผิดพลาด: " +
-          (error.response?.data?.message || "ไม่สามารถบันทึกข้อมูลได้")
+          (error.response?.data?.message || "ไม่สามารถบันทึกข้อมูลได้"),
       );
     } finally {
       setSaving(false);
@@ -228,6 +226,61 @@ export default function Editprofile({
 
     setAvatar(file);
     setPreviewUrl(URL.createObjectURL(file));
+  };
+
+  const handleSaveEmail = async () => {
+    try {
+      // ตัดช่องว่างและแปลงเป็นตัวพิมพ์เล็ก
+      const cleanEmail = String(Emails || "")
+        .trim()
+        .toLowerCase();
+
+      // console.log("Email ก่อนตรวจสอบ:", JSON.stringify(Emails));
+      // console.log("Email หลังตัดช่องว่าง:", JSON.stringify(cleanEmail));
+
+      if (!cleanEmail) {
+        alert("กรุณากรอกอีเมล");
+        return;
+      }
+
+      await string()
+        .trim()
+        .email("รูปแบบอีเมลไม่ถูกต้อง")
+        .required("กรุณากรอกอีเมล")
+        .validate(cleanEmail);
+
+      const response = await api.patch(
+        "/updateemail",
+        {
+          Email: cleanEmail,
+          Users_Id: myId,
+        },
+        {
+          headers: {
+            authorization: localStorage.getItem("token"),
+          },
+        },
+      );
+
+      alert("บันทึกอีเมลสำเร็จ!");
+      const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+      user.payload = {
+        ...user.payload,
+        email: cleanEmail,
+      };
+      localStorage.setItem("user", JSON.stringify(user));
+      // อัปเดต State ของ Input
+      setEmails(cleanEmail);
+    } catch (error) {
+      console.error("บันทึกอีเมลไม่สำเร็จ:", error);
+
+      alert(
+        error.response?.data?.message ||
+          error.message ||
+          "ไม่สามารถบันทึกอีเมลได้",
+      );
+    }
   };
 
   return (
@@ -277,9 +330,32 @@ export default function Editprofile({
                   updateField(setLastName, "lastName", e.target.value)
                 }
               />
-              {errors.lastName && (
-                <p className="err-msg">{errors.lastName}</p>
-              )}
+              {errors.lastName && <p className="err-msg">{errors.lastName}</p>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="email">อีเมล</label>
+
+              <div className="Emails">
+                <div className="Emailss">
+                  <input
+                    type="email"
+                    id="email"
+                    className="input_profile"
+                    placeholder="กรอกอีเมล"
+                    value={Emails}
+                    onChange={(e) => setEmails(e.target.value)}
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  className="SaveEmail"
+                  onClick={handleSaveEmail}
+                >
+                  บันทึก
+                </button>
+              </div>
             </div>
           </div>
 
@@ -298,13 +374,11 @@ export default function Editprofile({
                   updateField(
                     setPhone,
                     "phone",
-                    e.target.value.replace(/\D/g, "").slice(0, 10)
+                    e.target.value.replace(/\D/g, "").slice(0, 10),
                   )
                 }
               />
-              {errors.phone && (
-                <p className="err-msg">{errors.phone}</p>
-              )}
+              {errors.phone && <p className="err-msg">{errors.phone}</p>}
             </div>
 
             <div className="form-field">
@@ -321,9 +395,7 @@ export default function Editprofile({
                 <option value="FEMALE">หญิง</option>
                 <option value="OTHER">อื่นๆ</option>
               </select>
-              {errors.gender && (
-                <p className="err-msg">{errors.gender}</p>
-              )}
+              {errors.gender && <p className="err-msg">{errors.gender}</p>}
             </div>
           </div>
 
@@ -377,9 +449,7 @@ export default function Editprofile({
               </select>
             </div>
 
-            {errors.birthday && (
-              <p className="err-msg">{errors.birthday}</p>
-            )}
+            {errors.birthday && <p className="err-msg">{errors.birthday}</p>}
           </div>
 
           <button
@@ -407,9 +477,7 @@ export default function Editprofile({
                 className="avatar-preview"
               />
             ) : (
-              <div className="avatar-placeholder">
-                ยังไม่มีรูปโปรไฟล์
-              </div>
+              <div className="avatar-placeholder">ยังไม่มีรูปโปรไฟล์</div>
             )}
           </div>
 
@@ -425,9 +493,7 @@ export default function Editprofile({
             เลือกรูปภาพ
           </label>
 
-          {avatar && (
-            <p className="avatar-filename">{avatar.name}</p>
-          )}
+          {avatar && <p className="avatar-filename">{avatar.name}</p>}
         </aside>
       </section>
 
@@ -438,13 +504,13 @@ export default function Editprofile({
           <p>ตรวจสอบหรือเพิ่มที่อยู่สำหรับใช้บริการช่าง</p>
         </div>
 
-     <div className="address-table-container">
-        <ReadMyAddresses
+        <div className="address-table-container">
+          <ReadMyAddresses
             myId={myId}
             addresses={addresses}
             setAddresses={setAddresses}
-        />
-    </div>
+          />
+        </div>
 
         <button
           type="button"

@@ -493,3 +493,22 @@
     width: 100%;
   }
 }
+
+
+.SaveEmail{
+    background: #a67c5b;
+    border: none;
+    border-radius:12px;
+    padding: 10px;
+    height: fit-content;
+    width: fit-content;
+  }
+
+  .Emails{
+    display: flex;
+
+  }
+
+  .Emailss{
+    display: flex;
+  }

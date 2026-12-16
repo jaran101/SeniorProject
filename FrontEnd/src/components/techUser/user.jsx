@@ -151,7 +151,7 @@ export default function User({
       )}
 
       {order.Status === "COMPLETED" &&
-        !["WAITING_CONFIRMATION", "PAIDING"].includes(
+        !["WAITING_CONFIRMATION", "PAIDING","PAID"].includes(
           paymentlist[order.Order_Id]?.Status
         ) && (
           <button
