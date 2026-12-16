@@ -16,9 +16,9 @@ export const createService = async (req, res, next) => {
     const service = await prisma.services.create({
       data: {
         Users_Id: Number(Users_Id),
-        Title: Title,
-        Category: Category,
-        Description: Description || null,
+        Title,
+        Category,
+        Description,
         Price: Number(Price),
         Image: req.file?.filename || null
       }
@@ -85,7 +85,6 @@ export const getServiceById = async (req, res, next) => {
 export const updateService = async (req, res, next) => {
   try {
     const { Service_Id, Title, Category, Description, Price, Users_Id } = req.body;
-    let Image
     const service = await prisma.services.findUnique({
       where: {
         Service_Id: Number(Service_Id)
@@ -103,18 +102,17 @@ export const updateService = async (req, res, next) => {
           fs.unlinkSync(`uploads/${service.Image}`);
         }
       }
-      Image = req.file.filename;
     }
     const result = await prisma.services.update({
       where: {
         Service_Id: Number(Service_Id)
       },
       data: {
-        Title: Title ? Title : undefined,
-        Category: Category ? Category : undefined,
+        Title,
+        Category,
         Description,
-        Price: Price ? Number(Price) : undefined,
-        Image
+        Price,
+        Image: req.file?.filename
       }
     });
     res.json({ message: "Update Service Success", result });
@@ -154,7 +152,7 @@ export const deleteService = async (req, res, next) => {
 };
 export const searchServices = async (req, res, next) => {
   try {
-    const { q, Category, Province} = req.query;
+    const { q, Category, Province } = req.query;
     const where = {};
     if (q) {
       where.OR = [
@@ -165,7 +163,7 @@ export const searchServices = async (req, res, next) => {
     if (Category) {
       where.Category = Category;
     }
-    if (Province ) {
+    if (Province) {
       where.User = {
         ServiceAreas: {
           some: {
@@ -189,7 +187,7 @@ export const searchServices = async (req, res, next) => {
                 Phone: true
               }
             },
-            ServiceAreas: true 
+            ServiceAreas: true
           }
         }
       },
@@ -220,7 +218,7 @@ export const getMyServices = async (req, res, next) => {
 };
 export const createServiceArea = async (req, res, next) => {
   try {
-    const {Users_Id,Province} = req.body;
+    const { Users_Id, Province } = req.body;
     const user = await prisma.users.findUnique({
       where: {
         Users_Id: Number(Users_Id)
@@ -235,7 +233,7 @@ export const createServiceArea = async (req, res, next) => {
         Province
       }
     });
-    res.json({message: "Create Service Area Success",result: area});
+    res.json({ message: "Create Service Area Success", result: area });
   } catch (err) {
     next(err);
   }
@@ -256,7 +254,7 @@ export const deleteServiceArea = async (req, res, next) => {
         Area_Id: Number(id)
       }
     });
-    res.json({message: "Delete Success"});
+    res.json({ message: "Delete Success" });
   } catch (err) {
     next(err);
   }
@@ -286,7 +284,7 @@ export const updateServiceArea = async (req, res, next) => {
         Province: Province
       }
     });
-    res.json({message: "Update Service Area Success",result});
+    res.json({ message: "Update Service Area Success", result });
   } catch (err) {
     next(err);
   }
@@ -302,7 +300,7 @@ export const getMyServiceArea = async (req, res, next) => {
         Created_At: "desc"
       }
     });
-    res.json({result: serviceAreas});
+    res.json({ result: serviceAreas });
   } catch (err) {
     next(err);
   }
